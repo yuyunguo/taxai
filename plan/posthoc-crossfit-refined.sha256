@@ -1,0 +1,4 @@
+# Post hoc cross-fitted refined Gate 1: frozen 2026-12-04 08:51:50 EST before computation
+4d547ead5c91fcc45a4db8b44d0280b153fab9bff1ff2d6e040b99d43beb77da  plan/posthoc-crossfit-refined.md
+8c47e7f2a3f87637be1a3dc2ca11f23e1c1017ce0aa5d95ba2dc95cda588cc4b  src/pipeline_v2/posthoc_crossfit.py
+2abee27742f4042d0128b50071dc35af0ff736713161187ef375f5328445a9fa  src/pipeline_v2/cohort_profile.py

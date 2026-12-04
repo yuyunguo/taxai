@@ -1,7 +1,8 @@
 """Supplementary Note 9 table: timing of exclusions and patients extubated before the prediction time.
 
 Reads results_v2/v4/vent_exclusion_timing.json (descriptive counts) and
-results_v2/v4/posthoc_reintubation.json (plan/posthoc-reintubation.md); aggregates only.
+results_v2/v4/posthoc_reintubation.json (plan/posthoc-reintubation.md) and
+results_v2/v4/posthoc_reint_within.json (plan/posthoc-reint-within.md); aggregates only.
 Writes manuscript/supp_note9_reint.tex.
 """
 
@@ -43,9 +44,21 @@ def model_rows(r: Dict[str, Dict]) -> List[str]:
     return rows
 
 
+def within_rows(w: Dict[str, Dict]) -> List[str]:
+    rows = []
+    for grp, lab in (("eligible", "Pooled, scored in eligible, in ICU"), ("extubated", "Pooled, scored in extubated, in ICU")):
+        x = w["R2_in_icu"][grp]
+        a, p = x["auroc"], x["auprc"]
+        rows.append(f"{lab} & {x['n_test']:,} ({x['events_test']}) & {f(a['A'])} & {f(a['B'])} & "
+                    f"{f(a['diff'], True)} {ci(a['ci95'])} & {f(p['diff'], True)} {ci(p['ci95'])} & "
+                    f"{x['status'].capitalize()} \\\\")
+    return rows
+
+
 def main() -> None:
     t = json.load(open(RES / "vent_exclusion_timing.json"))
     r = json.load(open(RES / "posthoc_reintubation.json"))
+    w = json.load(open(RES / "posthoc_reint_within.json"))
     c = r["R0_counts"]["extubated_all"]
     sp = "; ".join(f"{s} {v['events']}/{v['n']:,}" for s, v in c["by_split"].items())
     lines = [
@@ -57,14 +70,15 @@ def main() -> None:
         "2026-12-04): Gate~1 including patients extubated before the prediction time "
         f"({c['n']:,}; {c['events']} new ventilation episodes in the window; events/patients by split: {sp}); "
         "in the pooled analyses an indicator of prior ventilation was added to both models; test set, paired "
-        "bootstrap 95\\% CIs.}",
+        "bootstrap 95\\% CIs. The last two rows score the pooled in-ICU models within each group "
+        "(\\texttt{plan/posthoc-reint-within.md}, hashed 2026-12-04).}",
         "\\label{tab:s_reint}", "\\small", "\\resizebox{\\ifdim\\width>\\textwidth\\textwidth\\else\\width\\fi}{!}{%",
         "\\begin{tabular}{@{}lcccccc@{}}", "\\toprule",
         "\\textbf{First ventilation} & \\textbf{All} & \\textbf{CVICU} & \\textbf{Other ICUs} & & & \\\\", "\\midrule",
         *timing_rows(t), "\\midrule",
         "\\textbf{Gate~1 comparison} & \\textbf{$n$ (events)} & \\textbf{AUROC A} & \\textbf{AUROC B} & "
         "\\textbf{$\\Delta$AUROC} & \\textbf{$\\Delta$AUPRC} & \\textbf{Gate~1} \\\\", "\\midrule",
-        *model_rows(r),
+        *model_rows(r), *within_rows(w),
         "\\bottomrule", "\\end{tabular}}", "\\end{table}", ""]
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text("\n".join(lines))

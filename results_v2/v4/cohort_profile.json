@@ -1,0 +1,254 @@
+{
+  "description": "Descriptive profile of the ventilation-eligible cohort; aggregate only, no models.",
+  "in_icu": {
+    "n": 26577,
+    "events": 808,
+    "by_split": {
+      "test": {
+        "n": 3875,
+        "events": 119,
+        "rate": 0.0307
+      },
+      "train": {
+        "n": 17223,
+        "events": 538,
+        "rate": 0.0312
+      },
+      "val": {
+        "n": 5479,
+        "events": 151,
+        "rate": 0.0276
+      }
+    },
+    "by_year_group": {
+      "2008 - 2010": {
+        "n": 6970,
+        "events": 224,
+        "rate": 0.0321
+      },
+      "2011 - 2013": {
+        "n": 5055,
+        "events": 158,
+        "rate": 0.0313
+      },
+      "2014 - 2016": {
+        "n": 5198,
+        "events": 156,
+        "rate": 0.03
+      },
+      "2017 - 2019": {
+        "n": 5479,
+        "events": 151,
+        "rate": 0.0276
+      },
+      "2020 - 2022": {
+        "n": 3875,
+        "events": 119,
+        "rate": 0.0307
+      }
+    },
+    "by_first_careunit": {
+      "Cardiac Vascular Intensive Care Unit (CVICU)": {
+        "n": 3044,
+        "events": 137,
+        "rate": 0.045
+      },
+      "Coronary Care Unit (CCU)": {
+        "n": 4273,
+        "events": 72,
+        "rate": 0.0168
+      },
+      "Intensive Care Unit (ICU)": {
+        "n": 7,
+        "events": 0,
+        "rate": 0.0
+      },
+      "Medical Intensive Care Unit (MICU)": {
+        "n": 4865,
+        "events": 192,
+        "rate": 0.0395
+      },
+      "Medical/Surgical Intensive Care Unit (MICU/SICU)": {
+        "n": 4506,
+        "events": 114,
+        "rate": 0.0253
+      },
+      "Neuro Intermediate": {
+        "n": 2801,
+        "events": 17,
+        "rate": 0.0061
+      },
+      "Neuro Stepdown": {
+        "n": 588,
+        "events": 6,
+        "rate": 0.0102
+      },
+      "Neuro Surgical Intensive Care Unit (Neuro SICU)": {
+        "n": 545,
+        "events": 24,
+        "rate": 0.044
+      },
+      "PACU": {
+        "n": 23,
+        "events": 2,
+        "rate": 0.087
+      },
+      "Surgery/Trauma": {
+        "n": 1,
+        "events": 0,
+        "rate": 0.0
+      },
+      "Surgery/Vascular/Intermediate": {
+        "n": 23,
+        "events": 9,
+        "rate": 0.3913
+      },
+      "Surgical Intensive Care Unit (SICU)": {
+        "n": 3553,
+        "events": 130,
+        "rate": 0.0366
+      },
+      "Trauma SICU (TSICU)": {
+        "n": 2348,
+        "events": 105,
+        "rate": 0.0447
+      }
+    },
+    "by_admission_type": {
+      "AMBULATORY OBSERVATION": {
+        "n": 7,
+        "events": 0,
+        "rate": 0.0
+      },
+      "DIRECT EMER.": {
+        "n": 868,
+        "events": 26,
+        "rate": 0.03
+      },
+      "DIRECT OBSERVATION": {
+        "n": 31,
+        "events": 0,
+        "rate": 0.0
+      },
+      "ELECTIVE": {
+        "n": 730,
+        "events": 17,
+        "rate": 0.0233
+      },
+      "EU OBSERVATION": {
+        "n": 64,
+        "events": 0,
+        "rate": 0.0
+      },
+      "EW EMER.": {
+        "n": 13026,
+        "events": 371,
+        "rate": 0.0285
+      },
+      "OBSERVATION ADMIT": {
+        "n": 4680,
+        "events": 119,
+        "rate": 0.0254
+      },
+      "SURGICAL SAME DAY ADMISSION": {
+        "n": 2587,
+        "events": 39,
+        "rate": 0.0151
+      },
+      "URGENT": {
+        "n": 4584,
+        "events": 236,
+        "rate": 0.0515
+      }
+    },
+    "by_code_status": {
+      "DNI (incl. DNR/DNI)": {
+        "n": 727,
+        "events": 7,
+        "rate": 0.0096
+      },
+      "DNR only": {
+        "n": 148,
+        "events": 3,
+        "rate": 0.0203
+      },
+      "comfort measures only": {
+        "n": 23,
+        "events": 0,
+        "rate": 0.0
+      },
+      "full code": {
+        "n": 8202,
+        "events": 274,
+        "rate": 0.0334
+      },
+      "not charted": {
+        "n": 17477,
+        "events": 524,
+        "rate": 0.03
+      }
+    },
+    "by_support_at_pred": {
+      "HFNC": {
+        "n": 505,
+        "events": 57,
+        "rate": 0.1129
+      },
+      "NonInvasiveVent": {
+        "n": 203,
+        "events": 16,
+        "rate": 0.0788
+      },
+      "SupplementalOxygen": {
+        "n": 10654,
+        "events": 417,
+        "rate": 0.0391
+      },
+      "none charted": {
+        "n": 15215,
+        "events": 318,
+        "rate": 0.0209
+      }
+    },
+    "by_lab_count_quartile": {
+      "Q1 (fewest)": {
+        "n": 3163,
+        "events": 68,
+        "rate": 0.0215
+      },
+      "Q2": {
+        "n": 7309,
+        "events": 173,
+        "rate": 0.0237
+      },
+      "Q3": {
+        "n": 8116,
+        "events": 265,
+        "rate": 0.0327
+      },
+      "Q4 (most)": {
+        "n": 7989,
+        "events": 302,
+        "rate": 0.0378
+      }
+    },
+    "events_hours_to_start": {
+      "(0.0, 1.0]": 62,
+      "(1.0, 2.0]": 62,
+      "(12.0, 24.001]": 355,
+      "(2.0, 6.0]": 154,
+      "(6.0, 12.0]": 175
+    },
+    "events_episode_hours": {
+      "[0.0, 2.0)": 12,
+      "[2.0, 6.0)": 69,
+      "[24.0, inf)": 416,
+      "[6.0, 24.0)": 311
+    }
+  },
+  "all_eligible": {
+    "n": 34492,
+    "events": 808
+  },
+  "check_events_match_registered": true
+}

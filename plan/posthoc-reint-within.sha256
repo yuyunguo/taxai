@@ -1,0 +1,3 @@
+# Post hoc within-group check: frozen 2026-12-04 00:25:39 EST before computation
+9ee2180d174f889cb9ff213bd3705c5f5c8f7c9053fa255333ce2da12d54c4af  plan/posthoc-reint-within.md
+99287679bd2ff5f4e8765377390b76f52bb523ec9ee2fdde6bb24ac9345ab5b1  src/pipeline_v2/posthoc_reint_within.py
