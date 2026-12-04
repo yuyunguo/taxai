@@ -1,0 +1,3 @@
+# Post hoc reintubation analysis: frozen 2026-12-04 00:11:58 EST before computation
+c819f53bab335ed2c047a997256880a5b7f2d02906dd02fa075c71b3b2d95d35  plan/posthoc-reintubation.md
+781ba5281ca2b1d0d3fcd5d1b12ab6edc4f747c93d5f052a24a9a27279c7044c  src/pipeline_v2/posthoc_reintubation.py

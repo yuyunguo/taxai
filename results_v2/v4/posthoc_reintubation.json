@@ -1,0 +1,113 @@
+{
+  "description": "Post hoc: patients extubated before the prediction time (plan/posthoc-reintubation.md). Aggregate results only.",
+  "R0_counts": {
+    "extubated_all": {
+      "n": 10743,
+      "events": 375,
+      "by_split": {
+        "test": {
+          "n": 1239,
+          "events": 100
+        },
+        "train": {
+          "n": 7543,
+          "events": 185
+        },
+        "val": {
+          "n": 1961,
+          "events": 90
+        }
+      }
+    },
+    "extubated_in_icu": {
+      "n": 10040,
+      "events": 375,
+      "by_split": {
+        "test": {
+          "n": 1182,
+          "events": 100
+        },
+        "train": {
+          "n": 6995,
+          "events": 185
+        },
+        "val": {
+          "n": 1863,
+          "events": 90
+        }
+      }
+    }
+  },
+  "R1_extubated_in_icu": {
+    "n_test": 1182,
+    "events_test": 100,
+    "n_total": 10040,
+    "B_auroc": {
+      "A": 0.824,
+      "B": 0.8086,
+      "diff": -0.0154,
+      "ci95": [
+        -0.0382,
+        0.0087
+      ]
+    },
+    "B_auprc": {
+      "A": 0.2507,
+      "B": 0.2571,
+      "diff": 0.0063,
+      "ci95": [
+        -0.0507,
+        0.0643
+      ]
+    },
+    "gate1_status": "closed"
+  },
+  "R2_combined_in_icu": {
+    "n_test": 5057,
+    "events_test": 219,
+    "n_total": 36617,
+    "B_auroc": {
+      "A": 0.7798,
+      "B": 0.8232,
+      "diff": 0.0434,
+      "ci95": [
+        0.0224,
+        0.0667
+      ]
+    },
+    "B_auprc": {
+      "A": 0.129,
+      "B": 0.1915,
+      "diff": 0.0625,
+      "ci95": [
+        0.0311,
+        0.1053
+      ]
+    },
+    "gate1_status": "open"
+  },
+  "R3_combined_all": {
+    "n_test": 6013,
+    "events_test": 219,
+    "n_total": 45235,
+    "B_auroc": {
+      "A": 0.8034,
+      "B": 0.8391,
+      "diff": 0.0356,
+      "ci95": [
+        0.0143,
+        0.0546
+      ]
+    },
+    "B_auprc": {
+      "A": 0.1385,
+      "B": 0.1618,
+      "diff": 0.0234,
+      "ci95": [
+        -0.0064,
+        0.0544
+      ]
+    },
+    "gate1_status": "open"
+  }
+}

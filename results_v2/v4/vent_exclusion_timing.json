@@ -1,0 +1,45 @@
+{
+  "description": "Patients excluded from the ventilation task for invasive ventilation or tracheostomy starting at or before the prediction time: timing relative to ICU admission. Aggregate only.",
+  "cohort_n": 54696,
+  "excluded": {
+    "n": 20204,
+    "first_start": {
+      "at_or_before_icu_admission": 2863,
+      "0_to_1h": 5636,
+      "1_to_6h": 9202,
+      "6_to_24h": 2503
+    },
+    "ventilation_ended_by_prediction_time": 10812,
+    "any_tracheostomy": 204
+  },
+  "excluded_cvicu": {
+    "n": 7780,
+    "first_start": {
+      "at_or_before_icu_admission": 153,
+      "0_to_1h": 705,
+      "1_to_6h": 5956,
+      "6_to_24h": 966
+    },
+    "ventilation_ended_by_prediction_time": 6241,
+    "any_tracheostomy": 4
+  },
+  "excluded_other_units": {
+    "n": 12424,
+    "first_start": {
+      "at_or_before_icu_admission": 2710,
+      "0_to_1h": 4931,
+      "1_to_6h": 3246,
+      "6_to_24h": 1537
+    },
+    "ventilation_ended_by_prediction_time": 4571,
+    "any_tracheostomy": 200
+  },
+  "hours_first_start_quantiles": [
+    -0.03,
+    0.22,
+    1.63,
+    3.82,
+    6.79
+  ],
+  "cohort_cvicu_n": 11300
+}

@@ -75,6 +75,8 @@ PGPASSWORD=... python -m src.pipeline_v2.posthoc_c133     # Gate 1 in patients s
 PGPASSWORD=... python -m src.pipeline_v2.posthoc_bg       # blood-gas presence as a one-line rule (Gate 2 sample)
 PGPASSWORD=... python -m src.pipeline_v2.posthoc_bg_models   # Gate 1 with blood gases in models A and B
 PGPASSWORD=... python -m src.pipeline_v2.c133_later_stays # ventilation in later ICU stays (counts)
+PGPASSWORD=... python -m src.pipeline_v2.vent_exclusion_timing # timing of ventilation among excluded patients (counts)
+PGPASSWORD=... python -m src.pipeline_v2.posthoc_reintubation # Gate 1 including patients extubated before the prediction time
 
 # 6. Pre-specified addendum, plus the 10,000-resample sensitivity analysis
 bash src/pipeline_v2/run_tierC.sh
@@ -90,6 +92,7 @@ python scripts/gen_posthoc_tables.py
 python scripts/gen_supp_note2.py
 python scripts/gen_c133_table.py
 python scripts/gen_bg_table.py
+python scripts/gen_reint_table.py
 ```
 
 LLM generation is deterministic (temperature 0, seed 42) and cached in append-only files, so re-running an analysis step does not regenerate responses.
@@ -112,6 +115,7 @@ shasum -a 256 -c <(grep -E '^[0-9a-f]{64}' plan/prereg-v4-addendum-tierC.sha256)
 shasum -a 256 -c <(grep -E '^[0-9a-f]{64}' plan/posthoc-c133-icu-exit.sha256)
 shasum -a 256 -c <(grep -E '^[0-9a-f]{64}' plan/posthoc-bg-presence.sha256)
 shasum -a 256 -c <(grep -E '^[0-9a-f]{64}' plan/posthoc-bg-models.sha256)
+shasum -a 256 -c <(grep -E '^[0-9a-f]{64}' plan/posthoc-reintubation.sha256)
 ```
 
 | Hash file | Frozen | Covers |
@@ -122,6 +126,7 @@ shasum -a 256 -c <(grep -E '^[0-9a-f]{64}' plan/posthoc-bg-models.sha256)
 | `posthoc-c133-icu-exit.sha256` | 2026-12-03 21:59 EST | Post hoc analysis of patients out of the ICU at the prediction time (plan and code) |
 | `posthoc-bg-presence.sha256` | 2026-12-03 23:03 EST | Blood-gas presence as a one-line rule in the Gate 2 sample |
 | `posthoc-bg-models.sha256` | 2026-12-03 23:39 EST | Gate 1 sensitivity with blood gases in models A and B |
+| `posthoc-reintubation.sha256` | 2026-12-04 00:11 EST | Gate 1 including patients extubated before the prediction time |
 | `frozen-artifacts-v3.sha256` | 2026-10-01 23:18 EDT, Amendment A1 23:24 EDT | Language-model reader analysis |
 | `info-ceiling-test.sha256`, `gate1-other-outcomes.sha256` | before computation | Gate 1 plans |
 | `generator-check.sha256`, `gate2-imv.sha256` | before computation | Exploratory Gate 2 tests, disclosed in the registration |
