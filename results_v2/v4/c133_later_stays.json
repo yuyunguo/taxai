@@ -1,0 +1,53 @@
+{
+  "description": "Ventilation-eligible patients: invasive ventilation starting within the 24-h window in a different ICU stay of the same admission (not counted by the index-stay outcome). Aggregate only.",
+  "left_icu_before_pred": {
+    "n": 7915,
+    "other_icu_stay_in_window": 479,
+    "later_stay_vent_event": 65,
+    "index_stay_event": 0
+  },
+  "in_icu_at_pred": {
+    "n": 26577,
+    "other_icu_stay_in_window": 269,
+    "later_stay_vent_event": 65,
+    "index_stay_event": 808
+  },
+  "test_left": {
+    "n": 899,
+    "other_icu_stay_in_window": 77,
+    "later_stay_vent_event": 7,
+    "index_stay_event": 0
+  },
+  "test_in_icu": {
+    "n": 3875,
+    "other_icu_stay_in_window": 49,
+    "later_stay_vent_event": 8,
+    "index_stay_event": 119
+  },
+  "gate2_sample": {
+    "HIGH_y0": {
+      "n": 58,
+      "left": 0,
+      "later_stay_vent_event": 0,
+      "later_stay_vent_event_among_left": 0
+    },
+    "HIGH_y1": {
+      "n": 58,
+      "left": 0,
+      "later_stay_vent_event": 0,
+      "later_stay_vent_event_among_left": 0
+    },
+    "LOW_y0": {
+      "n": 200,
+      "left": 37,
+      "later_stay_vent_event": 1,
+      "later_stay_vent_event_among_left": 0
+    },
+    "LOW_y1": {
+      "n": 200,
+      "left": 0,
+      "later_stay_vent_event": 0,
+      "later_stay_vent_event_among_left": 0
+    }
+  }
+}

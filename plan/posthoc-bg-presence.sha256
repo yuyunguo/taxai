@@ -1,0 +1,3 @@
+# Post hoc blood-gas presence analysis: frozen 2026-12-03 23:03:21 EST before computation
+53321a62cdf4c5d7a1b8a2367ffc9a5a4b5f608a7cc6f5ada27e223cffabbd56  plan/posthoc-bg-presence.md
+c03aa3ada07c36cdd366d442f99143538fc9af09a961e216c9f1fe4c9f9e0a9d  src/pipeline_v2/posthoc_bg.py

@@ -71,7 +71,7 @@ def main() -> None:
     for st, v in g1["P5_within_strata_test"].items():
         rows.append(f"Model B, within {st} labels ($n = {v['n']:,}$; {v['events']} events) & {v['B']:.3f} & "
                     f"{d({'est': v['diff'], 'ci95': v['ci95']})} \\\\")
-    s_abl = table("\\textbf{Source of the ventilation Gate~1 signal} (test set; model~A AUROC "
+    s_abl = table("\\textbf{Source of the ventilation Gate~1 signal, all eligible patients} (test set; model~A AUROC "
                   f"{abl['B']['A']:.3f}). Paired bootstrap 95\\% CIs (1,000 resamples).",
                   "tab:s_ablation", "@{}lcc@{}",
                   "\\textbf{Model} & \\textbf{AUROC} & \\textbf{$\\Delta$AUROC vs model~A}", rows)
@@ -97,6 +97,8 @@ def main() -> None:
             f"Events within 2 hours of the prediction time & {100 * e['within_2h']:.1f}\\% \\\\",
             f"Non-invasive ventilation or high-flow oxygen, events / non-events & {100 * e['niv_hfnc_events']:.1f}\\% / "
             f"{100 * e['niv_hfnc_nonevents']:.1f}\\% \\\\",
+            "First recorded airway event a tracheostomy inside the window (no prior invasive ventilation) & "
+            "eligible non-events, by convention \\\\",
             f"DNR/DNI or comfort measures before prediction, events / non-events & {e['limiting_code_events']} / "
             f"{e['limiting_code_nonevents']:,} \\\\",
             f"Non-events: died within 24 hours / left the ICU within 24 hours & {e['nonevents_death_24h']} / "

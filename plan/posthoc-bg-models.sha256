@@ -1,0 +1,3 @@
+# Post hoc Gate 1 with blood gases in models A and B: frozen 2026-12-03 23:39:09 EST before computation
+102279c80d551e5802babd1ecd53926b27882ede91df8a0992d7fe183534aef0  plan/posthoc-bg-models.md
+a37174b17504d06b1a3e3ccfa1dd9994a1b8420fcae9286e26da170f1118e971  src/pipeline_v2/posthoc_bg_models.py

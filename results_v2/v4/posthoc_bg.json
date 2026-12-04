@@ -1,0 +1,130 @@
+{
+  "description": "Post hoc blood-gas presence baseline (plan/posthoc-bg-presence.md). Aggregate results only.",
+  "B1_low_all": {
+    "n": 400,
+    "events": 200,
+    "bg_any": {
+      "est": 0.585,
+      "ci95": [
+        0.537,
+        0.6345
+      ],
+      "ci99": [
+        0.5196,
+        0.648
+      ]
+    }
+  },
+  "B2_low_in_icu": {
+    "n": 363,
+    "events": 200,
+    "bg_any_events": 136,
+    "bg_any_nonevents": 86,
+    "bg_any": {
+      "est": 0.5762,
+      "ci95": [
+        0.5269,
+        0.6284
+      ],
+      "ci99": [
+        0.5149,
+        0.6454
+      ]
+    }
+  },
+  "B3_low_in_icu_count": {
+    "est": 0.5817,
+    "ci95": [
+      0.5272,
+      0.6389
+    ],
+    "ci99": [
+      0.5037,
+      0.657
+    ]
+  },
+  "B4_paired_in_icu": {
+    "minus_rule_control": {
+      "est": 0.0361,
+      "ci95": [
+        -0.0366,
+        0.1132
+      ],
+      "ci99": [
+        -0.0552,
+        0.1401
+      ]
+    },
+    "minus_qwen2.5:14b_taxai": {
+      "est": 0.0603,
+      "ci95": [
+        -0.0013,
+        0.1236
+      ],
+      "ci99": [
+        -0.0155,
+        0.1428
+      ]
+    },
+    "minus_qwen2.5:32b_taxai": {
+      "est": 0.0454,
+      "ci95": [
+        -0.0063,
+        0.0943
+      ],
+      "ci99": [
+        -0.0178,
+        0.1065
+      ]
+    },
+    "minus_qwen2.5:72b-instruct-q3_K_M_taxai": {
+      "est": 0.0737,
+      "ci95": [
+        0.0243,
+        0.1247
+      ],
+      "ci99": [
+        0.0104,
+        0.1413
+      ]
+    },
+    "minus_gemma3:27b_taxai": {
+      "est": 0.0816,
+      "ci95": [
+        0.0099,
+        0.1523
+      ],
+      "ci99": [
+        -0.0033,
+        0.166
+      ]
+    },
+    "minus_gpt-oss:20b_taxai": {
+      "est": 0.0637,
+      "ci95": [
+        0.0142,
+        0.1181
+      ],
+      "ci99": [
+        0.0033,
+        0.1348
+      ]
+    }
+  },
+  "B5_descriptive": {
+    "icu_exit_low_n": 37,
+    "icu_exit_low_events": 0,
+    "icu_exit_low_bg_any": 16,
+    "high_bg_any": {
+      "est": 0.5172,
+      "ci95": [
+        0.4608,
+        0.5719
+      ],
+      "ci99": [
+        0.4489,
+        0.5902
+      ]
+    }
+  }
+}

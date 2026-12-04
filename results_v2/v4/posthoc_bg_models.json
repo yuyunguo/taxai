@@ -1,0 +1,107 @@
+{
+  "description": "Post hoc Gate 1 sensitivity with blood gases in models A and B (plan/posthoc-bg-models.md). Aggregate results only.",
+  "n_features": {
+    "A": 209,
+    "B": 425,
+    "A_prime": 241,
+    "B_prime": 493,
+    "bg_agg": 32,
+    "bg_dyn": 36
+  },
+  "G1_icu_Bprime_vs_Aprime": {
+    "n_test": 3875,
+    "events_test": 119,
+    "n_total": 26577,
+    "B_auroc": {
+      "A": 0.7677,
+      "B": 0.8079,
+      "diff": 0.0402,
+      "ci95": [
+        0.0124,
+        0.0718
+      ]
+    },
+    "B_auprc": {
+      "A": 0.1227,
+      "B": 0.1521,
+      "diff": 0.0294,
+      "ci95": [
+        -0.0227,
+        0.0921
+      ]
+    },
+    "gate1_status": "open"
+  },
+  "G2_icu_Aprime_vs_A": {
+    "n_test": 3875,
+    "events_test": 119,
+    "n_total": 26577,
+    "B_auroc": {
+      "A": 0.7763,
+      "B": 0.7677,
+      "diff": -0.0086,
+      "ci95": [
+        -0.0329,
+        0.0151
+      ]
+    },
+    "B_auprc": {
+      "A": 0.1006,
+      "B": 0.1227,
+      "diff": 0.022,
+      "ci95": [
+        -0.0038,
+        0.0607
+      ]
+    },
+    "gate1_status": "inconclusive"
+  },
+  "G3_icu_Bprime_vs_B": {
+    "n_test": 3875,
+    "events_test": 119,
+    "n_total": 26577,
+    "B_auroc": {
+      "A": 0.7983,
+      "B": 0.8079,
+      "diff": 0.0095,
+      "ci95": [
+        -0.0169,
+        0.0373
+      ]
+    },
+    "B_auprc": {
+      "A": 0.1434,
+      "B": 0.1521,
+      "diff": 0.0086,
+      "ci95": [
+        -0.0165,
+        0.0331
+      ]
+    },
+    "gate1_status": "inconclusive"
+  },
+  "G4_all_Bprime_vs_Aprime": {
+    "n_test": 4774,
+    "events_test": 119,
+    "n_total": 34492,
+    "B_auroc": {
+      "A": 0.7712,
+      "B": 0.8369,
+      "diff": 0.0657,
+      "ci95": [
+        0.0373,
+        0.0947
+      ]
+    },
+    "B_auprc": {
+      "A": 0.1002,
+      "B": 0.1393,
+      "diff": 0.0391,
+      "ci95": [
+        -0.0017,
+        0.0917
+      ]
+    },
+    "gate1_status": "open"
+  }
+}
