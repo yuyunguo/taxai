@@ -1,8 +1,8 @@
-# TAXAI: a two-ceiling audit of language-model explanations for ICU risk predictions
+# TAXAI: a multi-agent audit of language-model explanations for ICU risk predictions
 
 Code, analysis plans, and aggregate results for:
 
-> Yu Y\*, Collaco BG\*, Malena CR, Prabha S, Wood NG, Leibovich BC, Forte AJ. *A two-ceiling audit finds language-model verdicts miss useful trajectory signal in ICU risk prediction.* (Manuscript in submission.) \*Equal contribution.
+> Yu Y\*, Malena CR\*, Collaco BG, Prabha S, Wood NG, Leibovich BC, Forte AJ. *A multi-agent audit finds language-model verdicts near chance in ICU risk prediction.* (Manuscript in submission.) \*Equal contribution.
 >
 > Code maintainer: Yunguo Yu (yuyunguo@gmail.com). Corresponding author: Antonio Jorge Forte (ajvforte@yahoo.com.br).
 
@@ -12,8 +12,8 @@ Code, analysis plans, and aggregate results for:
 
 An explanation can improve a reader's discrimination of right from wrong predictions only if two conditions hold. Both are measured here before any reader is involved. (A closed gate limits this conclusion: explanations could still affect calibration, trust, or reliance in other ways.)
 
-1. **Information ceiling (Gate 1).** Whether a specified representation of the trajectory (its dynamics features) provides recoverable outcome information beyond the risk model's aggregates — tested by comparing model A (209 aggregate features) with model B (model A plus 216 trajectory-dynamics features). A closed gate means these features recovered no such information, not that none exists.
-2. **Explainer ceiling (Gate 2).** Whether the verdict of a specified explainer, under a specified instruction ("too high / about right / too low"), discriminates outcomes within a prediction-label stratum. A rule-based positive control checks that the audit can register signal. Verdict discrimination is a screening necessary condition; an open gate still requires a test of incremental information conditional on the base model's probability.
+1. **Gate 1, the analyzer gate (information ceiling).** Whether a specified representation of the trajectory (its dynamics features) provides recoverable outcome information beyond the risk model's aggregates — tested by comparing model A (209 aggregate features) with model B (model A plus 216 trajectory-dynamics features). A closed gate means these features recovered no such information, not that none exists. For outcomes ascertained within the index ICU stay (ventilation, norepinephrine), the primary Gate 1 analysis is restricted to patients still in the ICU at the prediction time, because patients who had already left cannot be events; the full eligible cohort is a sensitivity analysis (`plan/posthoc-c133-icu-exit.md`).
+2. **Gate 2, the explainer gate (explainer ceiling).** Whether the verdict of a specified explainer, under a specified instruction ("too high / about right / too low"), discriminates outcomes within a prediction-label stratum. A rule-based positive control checks that the audit can register signal. Verdict discrimination is a screening necessary condition; an open gate still requires a test of incremental information conditional on the base model's probability.
 
 ## Data access
 
@@ -70,6 +70,8 @@ MAC_OLLAMA_HOST=http://<host>:11434 bash src/pipeline_v2/run_v4_mac.sh   # 72B e
 # 5. Post hoc analyses
 PGPASSWORD=... python -m src.pipeline_v2.posthoc_v4_gate1
 python -m src.pipeline_v2.posthoc_v4_gate2
+PGPASSWORD=... python -m src.pipeline_v2.c133_counts      # patients out of the ICU at the prediction time (counts)
+PGPASSWORD=... python -m src.pipeline_v2.posthoc_c133     # Gate 1 in patients still in the ICU; Gate 2 without them
 
 # 6. Pre-specified addendum, plus the 10,000-resample sensitivity analysis
 bash src/pipeline_v2/run_tierC.sh
@@ -83,6 +85,7 @@ python scripts/sim_operating_characteristics.py
 python scripts/gen_figures_v4.py
 python scripts/gen_posthoc_tables.py
 python scripts/gen_supp_note2.py
+python scripts/gen_c133_table.py
 ```
 
 LLM generation is deterministic (temperature 0, seed 42) and cached in append-only files, so re-running an analysis step does not regenerate responses.
@@ -102,6 +105,7 @@ Every plan and script that was frozen before execution is listed with its SHA-25
 ```bash
 shasum -a 256 -c <(grep -E '^[0-9a-f]{64}' plan/prereg-v4.sha256)
 shasum -a 256 -c <(grep -E '^[0-9a-f]{64}' plan/prereg-v4-addendum-tierC.sha256)
+shasum -a 256 -c <(grep -E '^[0-9a-f]{64}' plan/posthoc-c133-icu-exit.sha256)
 ```
 
 | Hash file | Frozen | Covers |
@@ -109,6 +113,7 @@ shasum -a 256 -c <(grep -E '^[0-9a-f]{64}' plan/prereg-v4-addendum-tierC.sha256)
 | `prereg-v4.sha256` | 2026-10-08 12:04 EDT | Registered Gate 2 plan and code |
 | `prereg-v4-addendum-tierC.sha256` | 2026-10-09 21:33 EDT | Pre-specified addendum plan and code |
 | `posthoc-v4-tierA.sha256` | 2026-10-09 16:13 EDT | Post hoc analysis plan |
+| `posthoc-c133-icu-exit.sha256` | 2026-12-03 21:59 EST | Post hoc analysis of patients out of the ICU at the prediction time (plan and code) |
 | `frozen-artifacts-v3.sha256` | 2026-10-01 23:18 EDT, Amendment A1 23:24 EDT | Language-model reader analysis |
 | `info-ceiling-test.sha256`, `gate1-other-outcomes.sha256` | before computation | Gate 1 plans |
 | `generator-check.sha256`, `gate2-imv.sha256` | before computation | Exploratory Gate 2 tests, disclosed in the registration |

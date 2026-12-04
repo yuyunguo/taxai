@@ -1,4 +1,4 @@
-"""Figures for the two-ceiling audit (manuscript v4).
+"""Figures for the multi-agent audit (manuscript v4).
 
 Figure 1 (schematic): the information ceiling (Gate 1) and the explainer
 ceiling (Gate 2), with the positive controls that validate the audit.
@@ -54,10 +54,10 @@ def figure1() -> None:
         ax.add_patch(FancyArrowPatch((x1, y1), (x2, y2), arrowstyle="-|>", mutation_scale=8, lw=0.8, color="black"))
 
     box(0.05, 2.0, 1.5, 1.3, "Patient\ntrajectory\n+ model\nprediction", "#F2F2F2", fs=6.9, weight="bold")
-    box(2.0, 2.75, 3.0, 0.65, "Information ceiling (Gate 1)", "#FBE9E7", ec=RED, fs=7.4, weight="bold")
+    box(2.0, 2.75, 3.0, 0.65, "Gate 1: Analyzer agent\n(information ceiling)", "#FBE9E7", ec=RED, fs=7.0, weight="bold")
     box(2.0, 1.85, 3.0, 0.8, "Does a trajectory representation\nadd recoverable information\nthe prediction has not used?", "white", fs=6.0)
     box(2.0, 1.05, 3.0, 0.7, "Test (no LLM): model A vs. model B\n(+ trajectory dynamics), ΔAUROC", "#F7F7F7", ec=GREY, fs=6.1)
-    box(5.5, 2.75, 3.0, 0.65, "Explainer ceiling (Gate 2)", "#FBE9E7", ec=RED, fs=7.4, weight="bold")
+    box(5.5, 2.75, 3.0, 0.65, "Gate 2: Explainer agent\n(explainer ceiling)", "#FBE9E7", ec=RED, fs=7.0, weight="bold")
     box(5.5, 1.85, 3.0, 0.8, "Does the explainer's verdict\nseparate right from\nwrong predictions?", "white", fs=6.0)
     box(5.5, 1.05, 3.0, 0.7, "Test (no reader): verdict AUROC\nwithin label strata", "#F7F7F7", ec=GREY, fs=6.1)
     box(5.5, 0.0, 3.0, 0.95, "Positive control: rule explainer,\nsign(pB − pA)\nGiven-signal test: LLM given\nmodel B's estimate (hint)",
@@ -76,11 +76,14 @@ def figure1() -> None:
 def _gate1_rows() -> List[Tuple[str, float, float, float]]:
     mort = json.load(open(RES / "info_ceiling.json"))["auroc"]
     other = json.load(open(RES / "gate1_other_outcomes.json"))
-    rows = [("In-hospital death", mort["diff"], *mort["ci95"])]
-    for key, label in (("invasive_ventilation", "Invasive ventilation"), ("norepinephrine", "Norepinephrine start")):
-        a = other[key]["auroc"]
-        rows.append((label, a["diff"], *a["ci95"]))
-    return rows
+    c133 = json.load(open(RES / "v4" / "posthoc_c133.json"))  # in-ICU primary (plan/posthoc-c133-icu-exit.md)
+    vent_icu = c133["S1_vent_gate1_restricted"]["B_auroc"]
+    nor_icu = c133["S4_norepi_gate1_restricted"]["B_auroc"]
+    vent_all = other["invasive_ventilation"]["auroc"]
+    return [("In-hospital death", mort["diff"], *mort["ci95"]),
+            ("Invasive ventilation, in ICU", vent_icu["diff"], *vent_icu["ci95"]),
+            ("Ventilation, all eligible (sensitivity)", vent_all["diff"], *vent_all["ci95"]),
+            ("Norepinephrine start, in ICU", nor_icu["diff"], *nor_icu["ci95"])]
 
 
 def _gate2_rows(res: Dict[str, object]) -> List[Tuple[str, float, float, float, str]]:
@@ -111,11 +114,11 @@ def figure2() -> None:
     a.set_yticks(range(len(rows)), [r[0] for r in rows], fontsize=7.5)
     a.invert_yaxis()
     a.set_xlabel("ΔAUROC, model B − model A (95% CI)", fontsize=7.5)
-    a.set_title("a  Information ceiling (Gate 1)", loc="left", fontsize=8.5, weight="bold")
+    a.set_title("a  Gate 1: analyzer agent (information ceiling)", loc="left", fontsize=8.5, weight="bold")
     a.tick_params(labelsize=6)
 
     path = RES / "v4" / "gate2_v4.json"
-    b.set_title("b  Explainer ceiling (Gate 2)", loc="left", fontsize=8.5, weight="bold")
+    b.set_title("b  Gate 2: explainer agent (explainer ceiling)", loc="left", fontsize=8.5, weight="bold")
     b.axvspan(0.3, 0.60, color="#F3F3F3", zorder=0)
     b.axvline(0.5, color="black", lw=0.6)
     b.axvline(0.60, color=RED, lw=0.6, ls="--")

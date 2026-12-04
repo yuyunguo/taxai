@@ -59,14 +59,14 @@ def main() -> None:
                 continue
             a = r[c]
             h1 = status if c == "taxai" else "---"
-            rows.append(f"{name} & {cname} & {ci(a['auroc'])} & {ci(a['auroc'], 'ci99')} & {excl[c]['est']:.3f} & {h1} \\\\")
+            rows.append(f"{name} & {cname} & {ci(a['auroc'])} & {ci(a['auroc'], 'ci99')} & {ci(excl[c])} & {h1} \\\\")
             inc = r.get("incremental_taxai", {}) if c == "taxai" else {}
             inc_s = f"${inc['coef']:+.2f}$ ($p = {inc['p']:.3f}$)" if "coef" in inc else "---"
             rows_b.append(f"{name} & {cname} & {pct(a['about_right_share'])} & ${a['mean_score_events']:+.3f}$ & "
                           f"${a['mean_score_nonevents']:+.3f}$ & {pct(a['missing_rate'])} & {inc_s} \\\\")
     s1 = table("\\textbf{Explainer ceiling for ventilation, LOW labels: discrimination (registered primary stratum; "
                "$n = 400$, 200 events).} Verdict AUROC with bootstrap 95\\% and Bonferroni-adjusted 99\\% confidence "
-               "intervals, and AUROC after excluding the 75 cases from the earlier exploratory sample. H1 is classified on "
+               "intervals, and AUROC (95\\% CI) after excluding the 75 cases from the earlier exploratory sample. H1 is classified on "
                "the TAXAI condition: closed if the upper 95\\% limit is below 0.60.",
                "tab:s_imv_low", "@{}llcccc@{}",
                "\\textbf{Explainer} & \\textbf{Condition} & \\textbf{AUROC (95\\% CI)} & \\textbf{99\\% CI} & "

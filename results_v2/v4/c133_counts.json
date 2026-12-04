@@ -1,0 +1,77 @@
+{
+  "description": "C133 aggregate counts: patients whose index ICU stay ended at or before the prediction time (ICU admission + 24 h); outcomes ascertained within the index stay.",
+  "cohort": {
+    "n": 54696,
+    "left_icu_before_pred": 8642,
+    "by_split": {
+      "test": {
+        "n": 7353,
+        "left": 961
+      },
+      "train": {
+        "n": 37202,
+        "left": 6306
+      },
+      "val": {
+        "n": 10141,
+        "left": 1375
+      }
+    }
+  },
+  "vent_eligible": {
+    "n": 34492,
+    "left_icu_before_pred": 7915,
+    "by_split": {
+      "test": {
+        "n": 4774,
+        "left": 899
+      },
+      "train": {
+        "n": 22968,
+        "left": 5745
+      },
+      "val": {
+        "n": 6750,
+        "left": 1271
+      }
+    },
+    "events": 808,
+    "events_among_left": 0,
+    "other_icu_stay_within_24h_after_pred_among_left": 527
+  },
+  "gate2_sample": {
+    "HIGH": {
+      "n": 116,
+      "left": 0,
+      "left_events": 0,
+      "left_nonevents": 0
+    },
+    "LOW": {
+      "n": 400,
+      "left": 37,
+      "left_events": 0,
+      "left_nonevents": 37
+    }
+  },
+  "norepi_eligible": {
+    "n": 47500,
+    "left_icu_before_pred": 8362,
+    "by_split": {
+      "test": {
+        "n": 6563,
+        "left": 930
+      },
+      "train": {
+        "n": 32587,
+        "left": 6137
+      },
+      "val": {
+        "n": 8350,
+        "left": 1295
+      }
+    },
+    "events": 654,
+    "events_among_left": 0,
+    "other_icu_stay_within_24h_after_pred_among_left": 560
+  }
+}
