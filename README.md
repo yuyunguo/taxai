@@ -2,11 +2,13 @@
 
 Code, analysis plans, and aggregate results for:
 
-> Yu Y\*, Malena CR\*, Collaco BG, Prabha S, Wood NG, Leibovich BC, Forte AJ. *A multi-agent audit finds language-model verdicts near chance in ICU risk prediction.* (Manuscript in submission.) \*Equal contribution.
+> Yu Y\*, Malena CR\*, Collaco BG, Prabha S, Wood NG, Leibovich BC, Forte AJ. *A multi-agent audit locates where trajectory information is lost between ICU risk models and language-model explainers.* (Manuscript in submission.) \*Equal contribution.
 >
 > Code maintainer: Yunguo Yu (yuyunguo@gmail.com). Corresponding author: Antonio Jorge Forte (ajvforte@yahoo.com.br).
 
-**Pre-registration:** OSF, doi:[10.17605/OSF.IO/HBWN6](https://doi.org/10.17605/OSF.IO/HBWN6), registered 8 October 2026. The pre-specified addendum was added as an update on 10 October 2026.
+**Pre-registration:** OSF, doi:[10.17605/OSF.IO/HBWN6](https://doi.org/10.17605/OSF.IO/HBWN6), registered 8 October 2026 (Study 1). The pre-specified addendum was added as an update on 10 October 2026. The Study 2 design, configuration, and code were fixed and hashed before any Study 2 explanation was generated (4 December 2026); the registration is revised with the Study 2 design and its dated deviations (`plan/study2-deviations.md`).
+
+**Two studies.** Study 1 (registered; `src/pipeline_v2/`) audited five explainers' verdicts in 400 LOW-label patients. Study 2 (corrected confirmatory audit, the lead result; `src/study2/`) used only patients still in the ICU, checked that the instrument registers the trajectory signal before scoring any explainer, read each explainer's elicited probability as the primary readout, added a judge agent that scores the argued direction of each explanation with its verdict removed, and audited seven open-weight explainers (14 to 122 billion parameters) in 776 patients (388 events).
 
 ## What the audit measures
 
@@ -21,17 +23,19 @@ All analyses use **MIMIC-IV v3.2**, **MIMIC-IV-Note**, and, for external validat
 
 **This repository contains no patient-level data.** The `.gitignore` excludes every derived data file. Language-model prompts and responses contain values derived from these databases. They are shared only with credentialed PhysioNet users, on request.
 
-All language models were run locally through [Ollama](https://ollama.com/). No data were sent to external services.
+All language models ran on local hardware: Study 1 through [Ollama](https://ollama.com/) on workstations, and Study 2 through Ollama 0.40.21 and vLLM 0.17.1 on a private institutional H100 cluster approved for these data. No data were sent to external services.
 
 ## Repository layout
 
 | Path | Contents |
 |---|---|
-| `src/pipeline_v2/` | Cohort extraction, features, models A and B, charts, explanation generation, and all analyses |
+| `src/pipeline_v2/` | Cohort extraction, features, models A and B, charts, explanation generation, and the Study 1 analyses |
+| `src/study2/` | Study 2: population and cross-fitted predictions, sample, prompts, explainer and judge runners (standard library only on GPU nodes), validation, analysis, analyzer gain, clinician check of the judge |
+| `cluster/study2/` | Slurm and serving scripts for the GPU cluster (institutional paths replaced by placeholders) |
 | `scripts/` | Figure and table generation from the aggregate results |
 | `results_v2/` | Aggregate results only (JSON); these are the inputs to `scripts/` |
-| `plan/` | Registered and hashed analysis plans, hash files, and deviation logs |
-| `tests/` | Unit tests for the faithfulness measures |
+| `plan/` | Registered and hashed analysis plans, hash files, and deviation logs; `plan/study2-*` for Study 2; `plan/study2-clinician-check/` for the clinician-check instructions and the hashes of the rater materials |
+| `tests/` | Unit tests for the faithfulness measures; `tests/study2/` for Study 2 (24 tests) |
 
 ## Environment
 
@@ -89,7 +93,7 @@ python -m src.pipeline_v2.tierC_v4_boot10k
 # 7. Post hoc operating characteristics of the H1 rule (simulation; no patient data)
 python scripts/sim_operating_characteristics.py
 
-# 8. Figures 1-4 and tables (aggregate results only)
+# 8. Study 1 figures and tables (aggregate results only)
 python scripts/gen_figures_v4.py
 python scripts/gen_posthoc_tables.py
 python scripts/gen_supp_note2.py
@@ -97,7 +101,26 @@ python scripts/gen_c133_table.py
 python scripts/gen_bg_table.py
 python scripts/gen_reint_table.py
 python scripts/gen_crossfit_table.py
+
+# 9. Study 2 (see plan/study2-design.md and plan/study2-config.json)
+PGPASSWORD=... python -m src.pipeline_v2.study2_feasibility     # Step 0: readout choice from model outputs only
+PGPASSWORD=... bash scripts/study2/build_bundle.sh              # sample, prompts, and the hashed cluster bundle
+source cluster/study2/env.sh && bash cluster/study2/setup.sh    # on the cluster: runtimes, models, unit tests
+bash cluster/study2/submit_all.sh                                # one job per explainer, then the judge
+CLUSTER=<host> S2_ROOT=<dir> bash scripts/study2/receive_and_analyze.sh   # completeness checks, single analysis
+python -m src.study2.analyzer_gain --config plan/study2-config.json --key data_v2/study2/cases_key.parquet \
+  --runs data_v2/study2/runs --out data_v2/study2/analyzer_gain.json      # held-out gain of model B over A
+python -m src.study2.clinician_check draw --runs data_v2/study2/runs --prompts data_v2/study2/prompts.jsonl \
+  --out data_v2/study2/clinician_check                             # clinician-check subset (seed 2027)
+python -m src.study2.clinician_check score --dir data_v2/study2/clinician_check --rater-a <sheet A> \
+  --rater-b <sheet B> --out data_v2/study2/clinician_check/agreement.json   # after both sheets are returned
+
+# 10. Study 2 figures and Supplementary Note 12 tables (aggregate results only)
+python scripts/gen_figures_v5.py
+python scripts/gen_supp_note12.py
 ```
+
+A synthetic smoke test of the Study 2 runners needs no patient data: `python -m src.study2.synthetic_stdlib --out /tmp/s2_synthetic --n 10` writes synthetic prompts in the production format.
 
 LLM generation is deterministic (temperature 0, seed 42) and cached in append-only files, so re-running an analysis step does not regenerate responses.
 
@@ -122,6 +145,8 @@ shasum -a 256 -c <(grep -E '^[0-9a-f]{64}' plan/posthoc-bg-models.sha256)
 shasum -a 256 -c <(grep -E '^[0-9a-f]{64}' plan/posthoc-reintubation.sha256)
 shasum -a 256 -c <(grep -E '^[0-9a-f]{64}' plan/posthoc-reint-within.sha256)
 shasum -a 256 -c <(grep -E '^[0-9a-f]{64}' plan/posthoc-crossfit-refined.sha256)
+shasum -a 256 -c <(grep -E '^[0-9a-f]{64}' plan/study2-step0-feasibility.sha256)
+shasum -a 256 -c <(grep -E '^[0-9a-f]{64}' plan/study2-production.sha256)
 ```
 
 | Hash file | Frozen | Covers |
@@ -135,14 +160,18 @@ shasum -a 256 -c <(grep -E '^[0-9a-f]{64}' plan/posthoc-crossfit-refined.sha256)
 | `posthoc-reintubation.sha256` | 2026-12-04 00:11 EST | Gate 1 including patients extubated before the prediction time |
 | `posthoc-reint-within.sha256` | 2026-12-04 00:25 EST | Pooled models from the above scored within each group |
 | `posthoc-crossfit-refined.sha256` | 2026-12-04 08:51 EST | Cross-fitted Gate 1 in a clinically refined in-ICU cohort |
+| `study2-step0-feasibility.sha256` | 2026-12-04 09:43:14 EST | Study 2 Step 0: readout choice (plan and code) |
+| `study2-freeze.sha256` | 2026-12-04, before generation | First Study 2 freeze; superseded by the production manifest (see the deviation log) |
+| `study2-production.sha256` | 2026-12-04, before any patient job | Study 2 design, configuration, code, and cluster scripts as run |
 | `frozen-artifacts-v3.sha256` | 2026-10-01 23:18 EDT, Amendment A1 23:24 EDT | Language-model reader analysis |
 | `info-ceiling-test.sha256`, `gate1-other-outcomes.sha256` | before computation | Gate 1 plans |
 | `generator-check.sha256`, `gate2-imv.sha256` | before computation | Exploratory Gate 2 tests, disclosed in the registration |
 
-Hash files list files as of their freeze. Where a plan was later amended, the file matches its latest listed hash. There are two such cases:
+Hash files list files as of their freeze. Where a plan was later amended, the file matches its latest listed hash. There are three such cases:
 
 - **`plan/analysis-plan-v3.md`** matches its Amendment A1 hash.
 - **`src/pipeline_v2/timeline_v3.py`** was edited on 8 October 2026 at 10:46 EDT, after the reader analysis and before the v4 registration. The validation-set charts for the registered sample were generated with it at 10:50. It therefore matches the v4 hash (`prereg-v4.sha256`), not the v3 freeze hash. The edit did not change the reader-analysis inputs. Regenerating all 7,353 test-set charts with the current code reproduced the stored charts exactly (verified 2026-10-10).
+- **`cluster/study2/`**: five scripts (`env.sh`, `job.sbatch`, `setup.sh`, `serve_and_run.sh`, `frontier_run.sh`) differ from `study2-production.sha256` only because institutional file-system paths, the account name, and the login-node name were replaced by placeholders before publication. Every other file in that manifest matches it.
 
 ## Citation
 

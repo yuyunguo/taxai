@@ -1,0 +1,110 @@
+# Study 2 deviations
+
+## 2026-12-04 — Design memo checksum
+
+The author clarified that Study 2 has no frozen protocol. The design is being
+revised for feasibility after co-author review. The earlier checksum manifest
+records `ea766527c6a47440caec76f21c5c05ee40e1c1a7d397abb294bc408ad0df34fe`.
+The memo reviewed during cluster setup had SHA-256
+`7922e38b634922d029296a60dd501dcae848fea989754599def7b0be36fafd07`.
+After this status correction, the working memo has SHA-256
+`e87a17f3bb7f36c22f6a6edca0a6fa5887ea2347335adb8e79e687fc8677c48a`.
+The config and listed source files matched the earlier manifest, which is
+retained for provenance.
+
+## 2026-12-04 — Ollama download
+
+The runbook's unversioned Linux archive URL returned HTTP 404. Cluster setup
+instead uses the official Ollama v0.40.21 Linux AMD64 release archive.
+
+## 2026-12-04 — Pre-run statistical revision
+
+The added-information test now constrains the readout coefficient within the
+full design when fitting the null. Both likelihoods use the same Jeffreys
+penalty. A synthetic regression check verifies invariance to changes in the
+readout's units and origin. The analysis now also reports paired, five-fold
+held-out AUROC gain over Model A for the probability readout.
+
+A workstation check using patient IDs found zero overlap between 516 Study 1
+patients and 776 Study 2 patients, with no repeated Study 2 patients. Only
+aggregate counts were exported. The design now records the evidence needed for
+a direct frontier-model comparison and for a headline claim based on the
+automated judge.
+
+## 2026-12-04 — Production validation and matched prompt plan
+
+The analysis entry point now rejects incomplete or mismatched explainer and
+judge outputs. It checks the expected keys and prompt hashes before joining
+outcomes. Aggregate output includes the counts of empty, truncated, unparsed,
+and provider-flagged refusal responses. Free-text refusals without a provider
+flag remain in the unparsed count.
+
+The working design adds a matched prediction-display substudy, a practical
+reference for AUROC gain, and blinded human scoring procedures. The frontier
+checkpoint for the matched arm is pending the cluster feasibility test.
+
+## 2026-12-04 — Held-out benchmark and baseline sensitivity
+
+T2 now compares Model A plus control and Model A plus readout using the same
+five held-out folds as the discrimination gain. The probability analysis also
+compares the gain and shortfall after allowing a quadratic spline for Model A's
+logit. Spline knots and probability imputation use training-fold data. No
+outcomes were combined with Study 2 explainer responses during this revision.
+
+## 2026-12-04 — Frontier production configuration
+
+Slurm job 45547 completed on four H100s using vLLM 0.17.1 and Qwen3.5-122B-A10B-FP8.
+All 20 synthetic outputs parsed and none were truncated. Median latency was
+10.47 seconds per prompt. The working production configuration pins this
+checkpoint, adds it as the seventh main explainer, and includes its separate
+matched prediction-display arm. The main prompt file retains its original hash.
+
+The revised runner smoke test is Slurm job 45548. The container image
+SHA-256 is `63e1b6d9de35cad2a35ad275329aae3a04d81c3ee4fcbf4d49bd14186aca1203`.
+The workstation generated 776 separate matched prompts. The cluster verified
+SHA-256 `f5d646d409d68ed3c31a7f05239c9a1b6c8a06de0285696dee95766b1b796c91`
+for those prompts and verified the original main prompt hash.
+
+### Production submission
+
+The study team recorded the revised production protocol and implementation in
+`study2-production.sha256` before submitting any patient jobs. The workstation
+and the cluster both verified that manifest. Frontier production job 45550 was
+submitted with an after-success dependency on synthetic runner job 45548.
+The remaining Ollama jobs are staged separately so the frontier arm can run
+while their checkpoints download. No third-party API is used.
+
+### Ollama submissions
+
+Both large-checkpoint synthetic preflights completed successfully and loaded
+fully on their assigned GPUs. Qwen2.5-72B (45555) and GPT-OSS 120B (45556)
+each returned two parseable verdicts and two parseable probabilities with
+zero truncations. The full Ollama digest list was present before submission.
+
+The six Ollama production jobs were submitted as 45576 through 45581 in
+configuration order. Judge job 45582 depends on successful completion of
+those six jobs and frontier job 45550.
+
+## 2026-12-05 — Added descriptive quantity: analyzer channel gain
+
+After the single analysis run (12:52 ET), `src/study2/analyzer_gain.py` computed the held-out AUROC
+gain of Model A + pB over Model A using the same folds, fits, and bootstrap as S5/T2. The result was
++0.0154 [0.0007, 0.0303]; with the spline, +0.0152 [-0.0005, 0.0307]. The scores were checked for
+independence from the readout. The quantity is descriptive and changes no T1, T2, or V decision.
+Output: `data_v2/study2/analyzer_gain.json` (aggregate).
+
+## 2026-12-05 — Clinician check of the judge agent
+
+The author and the PI approved a two-clinician check of the argued-direction judge
+(`plan/manuscript-revision-plan-v5.md` on the Mac, section 3). The subset, materials, and
+analysis rule are recorded below when drawn.
+
+Subset drawn 2026-12-05 13:10 ET with `python -m src.study2.clinician_check draw`. It has 140
+explanations (20 per explainer, seed 2027) and was drawn before any clinician scoring. The
+rater_A.csv and rater_B.csv sheets are identical, SHA-256
+4104b2cf095b9000a14ed41d730a43b966db40aab57328701f2cf995126237e4. key_private.csv (stays on the
+workstation) has SHA-256 e3a8bab9bc9043fef304f8bd527475318b55842e0bb4158d7fa390ef5f62ed57, and
+instructions.md has SHA-256 dcccf21bede3d385b671c36283b77d7c341027e6b3eb974175c585db4f1f1978.
+Primary statistic: quadratic-weighted kappa between the judge and the mean clinician rating (halves
+rounded away from zero), with a 2,000-resample item-bootstrap 95% CI. The judge counts as validated
+for direction if the lower bound is >= 0.40 and the kappa is >= the clinician-clinician kappa - 0.15.

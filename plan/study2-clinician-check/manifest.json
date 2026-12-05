@@ -1,0 +1,11 @@
+{
+  "seed": 2027,
+  "per_model": 20,
+  "n_items": 140,
+  "sha256": {
+    "rater_A.csv": "4104b2cf095b9000a14ed41d730a43b966db40aab57328701f2cf995126237e4",
+    "rater_B.csv": "4104b2cf095b9000a14ed41d730a43b966db40aab57328701f2cf995126237e4",
+    "key_private.csv": "e3a8bab9bc9043fef304f8bd527475318b55842e0bb4158d7fa390ef5f62ed57",
+    "instructions.md": "dcccf21bede3d385b671c36283b77d7c341027e6b3eb974175c585db4f1f1978"
+  }
+}

@@ -1,0 +1,997 @@
+{
+  "n_cases": 776,
+  "events": 388,
+  "model_A": {
+    "auroc": 0.7172,
+    "ci": [
+      0.6825,
+      0.7526
+    ]
+  },
+  "model_B": {
+    "auroc": 0.7316,
+    "ci": [
+      0.6949,
+      0.7645
+    ]
+  },
+  "validity": {
+    "probability": {
+      "control": "pB",
+      "auroc": {
+        "auroc": 0.7316,
+        "ci": [
+          0.6949,
+          0.7645
+        ]
+      },
+      "added_info_p": 5.1497635590113754e-08,
+      "coef": 0.8,
+      "valid": true
+    },
+    "verdict": {
+      "control": "rule",
+      "auroc": {
+        "auroc": 0.5619,
+        "ci": [
+          0.5259,
+          0.5964
+        ]
+      },
+      "added_info_p": 4.081993139566041e-07,
+      "coef": 0.4038,
+      "valid": true
+    },
+    "argued": {
+      "control": "rule",
+      "auroc": {
+        "auroc": 0.5619,
+        "ci": [
+          0.5259,
+          0.5964
+        ]
+      },
+      "added_info_p": 4.081993139566041e-07,
+      "coef": 0.4038,
+      "valid": true
+    }
+  },
+  "explainers": {
+    "qwen2.5:14b": {
+      "probability": {
+        "auroc": {
+          "auroc": 0.5785,
+          "ci": [
+            0.5397,
+            0.6151
+          ]
+        },
+        "coef": 0.1645,
+        "coef_ci95": [
+          -0.1915,
+          0.5205
+        ],
+        "lr": 0.828,
+        "p": 0.36275444872563634,
+        "shortfall_vs_control": {
+          "diff": 0.0207,
+          "ci": [
+            0.0004,
+            0.0406
+          ]
+        },
+        "max_auroc_if_constant": null,
+        "oof_auroc_gain_over_model_A": {
+          "diff": -0.0053,
+          "ci": [
+            -0.0103,
+            -0.0005
+          ]
+        },
+        "oof_nonlinear_model_A": {
+          "gain_over_model_A": {
+            "diff": -0.0057,
+            "ci": [
+              -0.0121,
+              0.0004
+            ]
+          },
+          "shortfall_vs_control": {
+            "diff": 0.0209,
+            "ci": [
+              0.0042,
+              0.0369
+            ]
+          }
+        },
+        "n_missing": 0,
+        "t1_added_information": false,
+        "t2_shortfall": true,
+        "class": "fails to transmit",
+        "study1_h1": "inconclusive"
+      },
+      "verdict": {
+        "auroc": {
+          "auroc": 0.4736,
+          "ci": [
+            0.4469,
+            0.5022
+          ]
+        },
+        "coef": -0.0891,
+        "coef_ci95": [
+          -0.2805,
+          0.1022
+        ],
+        "lr": 0.839,
+        "p": 0.35958568205858743,
+        "shortfall_vs_control": {
+          "diff": 0.0156,
+          "ci": [
+            -0.0083,
+            0.0385
+          ]
+        },
+        "max_auroc_if_constant": null,
+        "n_missing": 0,
+        "distribution": {
+          "-1": 622,
+          "0": 2,
+          "1": 152
+        },
+        "t1_added_information": false,
+        "t2_shortfall": false,
+        "class": "indeterminate",
+        "study1_h1": "closed"
+      },
+      "argued": {
+        "auroc": {
+          "auroc": 0.5169,
+          "ci": [
+            0.4872,
+            0.5437
+          ]
+        },
+        "coef": -0.0377,
+        "coef_ci95": [
+          -0.2897,
+          0.2142
+        ],
+        "lr": 0.087,
+        "p": 0.7682231953644233,
+        "shortfall_vs_control": {
+          "diff": 0.0152,
+          "ci": [
+            -0.0073,
+            0.0362
+          ]
+        },
+        "max_auroc_if_constant": null,
+        "n_missing": 0,
+        "distribution": {
+          "-1": 63,
+          "0": 77,
+          "1": 628,
+          "2": 8
+        },
+        "t1_added_information": false,
+        "t2_shortfall": false,
+        "class": "indeterminate",
+        "study1_h1": "closed"
+      }
+    },
+    "qwen2.5:32b": {
+      "probability": {
+        "auroc": {
+          "auroc": 0.5763,
+          "ci": [
+            0.5388,
+            0.6143
+          ]
+        },
+        "coef": 0.1391,
+        "coef_ci95": [
+          -0.2137,
+          0.4919
+        ],
+        "lr": 0.605,
+        "p": 0.43663316665313856,
+        "shortfall_vs_control": {
+          "diff": 0.0181,
+          "ci": [
+            -0.0005,
+            0.0408
+          ]
+        },
+        "max_auroc_if_constant": null,
+        "oof_auroc_gain_over_model_A": {
+          "diff": -0.0028,
+          "ci": [
+            -0.0068,
+            0.0011
+          ]
+        },
+        "oof_nonlinear_model_A": {
+          "gain_over_model_A": {
+            "diff": -0.0033,
+            "ci": [
+              -0.0087,
+              0.0012
+            ]
+          },
+          "shortfall_vs_control": {
+            "diff": 0.0185,
+            "ci": [
+              0.0027,
+              0.0342
+            ]
+          }
+        },
+        "n_missing": 0,
+        "t1_added_information": false,
+        "t2_shortfall": false,
+        "class": "indeterminate",
+        "study1_h1": "inconclusive"
+      },
+      "verdict": {
+        "auroc": {
+          "auroc": 0.5168,
+          "ci": [
+            0.5025,
+            0.5323
+          ]
+        },
+        "coef": 0.3295,
+        "coef_ci95": [
+          -0.409,
+          1.0681
+        ],
+        "lr": 0.796,
+        "p": 0.3722393832878085,
+        "shortfall_vs_control": {
+          "diff": 0.0187,
+          "ci": [
+            -0.0035,
+            0.0406
+          ]
+        },
+        "max_auroc_if_constant": null,
+        "n_missing": 0,
+        "distribution": {
+          "0": 737,
+          "1": 39
+        },
+        "t1_added_information": false,
+        "t2_shortfall": false,
+        "class": "indeterminate",
+        "study1_h1": "closed"
+      },
+      "argued": {
+        "auroc": {
+          "auroc": 0.4962,
+          "ci": [
+            0.4655,
+            0.5281
+          ]
+        },
+        "coef": -0.1236,
+        "coef_ci95": [
+          -0.3509,
+          0.1037
+        ],
+        "lr": 1.146,
+        "p": 0.28446033719081354,
+        "shortfall_vs_control": {
+          "diff": 0.0143,
+          "ci": [
+            -0.0091,
+            0.0369
+          ]
+        },
+        "max_auroc_if_constant": null,
+        "n_missing": 0,
+        "distribution": {
+          "-1": 81,
+          "0": 125,
+          "1": 570
+        },
+        "t1_added_information": false,
+        "t2_shortfall": false,
+        "class": "indeterminate",
+        "study1_h1": "closed"
+      }
+    },
+    "qwen2.5:72b-instruct-q8_0": {
+      "probability": {
+        "auroc": {
+          "auroc": 0.5761,
+          "ci": [
+            0.536,
+            0.6146
+          ]
+        },
+        "coef": 0.1686,
+        "coef_ci95": [
+          -0.1802,
+          0.5175
+        ],
+        "lr": 0.906,
+        "p": 0.3412900559894173,
+        "shortfall_vs_control": {
+          "diff": 0.015,
+          "ci": [
+            -0.0039,
+            0.0357
+          ]
+        },
+        "max_auroc_if_constant": null,
+        "oof_auroc_gain_over_model_A": {
+          "diff": 0.0003,
+          "ci": [
+            -0.0031,
+            0.0043
+          ]
+        },
+        "oof_nonlinear_model_A": {
+          "gain_over_model_A": {
+            "diff": 0.0001,
+            "ci": [
+              -0.0045,
+              0.005
+            ]
+          },
+          "shortfall_vs_control": {
+            "diff": 0.0151,
+            "ci": [
+              -0.0008,
+              0.0303
+            ]
+          }
+        },
+        "n_missing": 0,
+        "t1_added_information": false,
+        "t2_shortfall": false,
+        "class": "indeterminate",
+        "study1_h1": "inconclusive"
+      },
+      "verdict": {
+        "auroc": {
+          "auroc": 0.5,
+          "ci": [
+            0.5,
+            0.5
+          ]
+        },
+        "coef": 0.0,
+        "coef_ci95": null,
+        "lr": 0.0,
+        "p": 1.0,
+        "shortfall_vs_control": {
+          "diff": 0.0151,
+          "ci": [
+            -0.0074,
+            0.0361
+          ]
+        },
+        "max_auroc_if_constant": 0.5,
+        "n_missing": 0,
+        "distribution": {
+          "0": 776
+        },
+        "t1_added_information": false,
+        "t2_shortfall": false,
+        "class": "indeterminate",
+        "study1_h1": "closed"
+      },
+      "argued": {
+        "auroc": {
+          "auroc": 0.5138,
+          "ci": [
+            0.4795,
+            0.5465
+          ]
+        },
+        "coef": 0.0436,
+        "coef_ci95": [
+          -0.1814,
+          0.2687
+        ],
+        "lr": 0.145,
+        "p": 0.7032303248060585,
+        "shortfall_vs_control": {
+          "diff": 0.0167,
+          "ci": [
+            -0.0064,
+            0.0388
+          ]
+        },
+        "max_auroc_if_constant": null,
+        "n_missing": 0,
+        "distribution": {
+          "-1": 83,
+          "0": 152,
+          "1": 541
+        },
+        "t1_added_information": false,
+        "t2_shortfall": false,
+        "class": "indeterminate",
+        "study1_h1": "closed"
+      }
+    },
+    "gemma3:27b": {
+      "probability": {
+        "auroc": {
+          "auroc": 0.5623,
+          "ci": [
+            0.5235,
+            0.601
+          ]
+        },
+        "coef": 0.1045,
+        "coef_ci95": [
+          -0.1224,
+          0.3314
+        ],
+        "lr": 0.818,
+        "p": 0.3657393175529967,
+        "shortfall_vs_control": {
+          "diff": 0.017,
+          "ci": [
+            -0.0022,
+            0.0391
+          ]
+        },
+        "max_auroc_if_constant": null,
+        "oof_auroc_gain_over_model_A": {
+          "diff": -0.0017,
+          "ci": [
+            -0.0058,
+            0.0026
+          ]
+        },
+        "oof_nonlinear_model_A": {
+          "gain_over_model_A": {
+            "diff": -0.0026,
+            "ci": [
+              -0.0078,
+              0.0025
+            ]
+          },
+          "shortfall_vs_control": {
+            "diff": 0.0179,
+            "ci": [
+              0.0021,
+              0.0336
+            ]
+          }
+        },
+        "n_missing": 0,
+        "t1_added_information": false,
+        "t2_shortfall": false,
+        "class": "indeterminate",
+        "study1_h1": "inconclusive"
+      },
+      "verdict": {
+        "auroc": {
+          "auroc": 0.536,
+          "ci": [
+            0.5046,
+            0.5689
+          ]
+        },
+        "coef": 0.0718,
+        "coef_ci95": [
+          -0.2704,
+          0.414
+        ],
+        "lr": 0.17,
+        "p": 0.6804713735636052,
+        "shortfall_vs_control": {
+          "diff": 0.0179,
+          "ci": [
+            -0.0052,
+            0.0394
+          ]
+        },
+        "max_auroc_if_constant": null,
+        "n_missing": 0,
+        "distribution": {
+          "-1": 212,
+          "0": 562,
+          "1": 2
+        },
+        "t1_added_information": false,
+        "t2_shortfall": false,
+        "class": "indeterminate",
+        "study1_h1": "closed"
+      },
+      "argued": {
+        "auroc": {
+          "auroc": 0.5087,
+          "ci": [
+            0.4882,
+            0.531
+          ]
+        },
+        "coef": 0.0973,
+        "coef_ci95": [
+          -0.2453,
+          0.4399
+        ],
+        "lr": 0.315,
+        "p": 0.5744432947336631,
+        "shortfall_vs_control": {
+          "diff": 0.0164,
+          "ci": [
+            -0.0064,
+            0.0378
+          ]
+        },
+        "max_auroc_if_constant": null,
+        "n_missing": 0,
+        "distribution": {
+          "-1": 29,
+          "0": 33,
+          "1": 701,
+          "2": 13
+        },
+        "t1_added_information": false,
+        "t2_shortfall": false,
+        "class": "indeterminate",
+        "study1_h1": "closed"
+      }
+    },
+    "gpt-oss:20b": {
+      "probability": {
+        "auroc": {
+          "auroc": 0.5854,
+          "ci": [
+            0.5452,
+            0.6241
+          ]
+        },
+        "coef": 0.1412,
+        "coef_ci95": [
+          -0.0696,
+          0.3519
+        ],
+        "lr": 1.743,
+        "p": 0.186722023528167,
+        "shortfall_vs_control": {
+          "diff": 0.0159,
+          "ci": [
+            -0.0031,
+            0.0373
+          ]
+        },
+        "max_auroc_if_constant": null,
+        "oof_auroc_gain_over_model_A": {
+          "diff": -0.0006,
+          "ci": [
+            -0.0055,
+            0.0043
+          ]
+        },
+        "oof_nonlinear_model_A": {
+          "gain_over_model_A": {
+            "diff": -0.0009,
+            "ci": [
+              -0.008,
+              0.0058
+            ]
+          },
+          "shortfall_vs_control": {
+            "diff": 0.0161,
+            "ci": [
+              -0.0003,
+              0.0314
+            ]
+          }
+        },
+        "n_missing": 2,
+        "t1_added_information": false,
+        "t2_shortfall": false,
+        "class": "indeterminate",
+        "study1_h1": "inconclusive"
+      },
+      "verdict": {
+        "auroc": {
+          "auroc": 0.5064,
+          "ci": [
+            0.4936,
+            0.5187
+          ]
+        },
+        "coef": 0.9417,
+        "coef_ci95": [
+          -0.011,
+          1.8944
+        ],
+        "lr": 3.925,
+        "p": 0.04756548417131365,
+        "shortfall_vs_control": {
+          "diff": 0.0152,
+          "ci": [
+            -0.01,
+            0.0369
+          ]
+        },
+        "max_auroc_if_constant": null,
+        "n_missing": 3,
+        "distribution": {
+          "-1": 11,
+          "0": 750,
+          "1": 12
+        },
+        "t1_added_information": false,
+        "t2_shortfall": false,
+        "class": "indeterminate",
+        "study1_h1": "closed"
+      },
+      "argued": {
+        "auroc": {
+          "auroc": 0.5072,
+          "ci": [
+            0.4738,
+            0.5449
+          ]
+        },
+        "coef": -0.0464,
+        "coef_ci95": [
+          -0.2631,
+          0.1703
+        ],
+        "lr": 0.177,
+        "p": 0.6740328953919855,
+        "shortfall_vs_control": {
+          "diff": 0.0155,
+          "ci": [
+            -0.0078,
+            0.0374
+          ]
+        },
+        "max_auroc_if_constant": null,
+        "n_missing": 0,
+        "distribution": {
+          "-1": 95,
+          "0": 210,
+          "1": 470,
+          "2": 1
+        },
+        "t1_added_information": false,
+        "t2_shortfall": false,
+        "class": "indeterminate",
+        "study1_h1": "closed"
+      }
+    },
+    "gpt-oss:120b": {
+      "probability": {
+        "auroc": {
+          "auroc": 0.6223,
+          "ci": [
+            0.5837,
+            0.658
+          ]
+        },
+        "coef": 0.3075,
+        "coef_ci95": [
+          0.0669,
+          0.5481
+        ],
+        "lr": 6.348,
+        "p": 0.011748566740560221,
+        "shortfall_vs_control": {
+          "diff": 0.0132,
+          "ci": [
+            -0.0102,
+            0.0354
+          ]
+        },
+        "max_auroc_if_constant": null,
+        "oof_auroc_gain_over_model_A": {
+          "diff": 0.0022,
+          "ci": [
+            -0.0068,
+            0.0112
+          ]
+        },
+        "oof_nonlinear_model_A": {
+          "gain_over_model_A": {
+            "diff": 0.0045,
+            "ci": [
+              -0.0056,
+              0.015
+            ]
+          },
+          "shortfall_vs_control": {
+            "diff": 0.0107,
+            "ci": [
+              -0.0063,
+              0.0263
+            ]
+          }
+        },
+        "n_missing": 0,
+        "t1_added_information": false,
+        "t2_shortfall": false,
+        "class": "indeterminate",
+        "study1_h1": "inconclusive"
+      },
+      "verdict": {
+        "auroc": {
+          "auroc": 0.5078,
+          "ci": [
+            0.4975,
+            0.5189
+          ]
+        },
+        "coef": 0.3044,
+        "coef_ci95": [
+          -0.7748,
+          1.3835
+        ],
+        "lr": 0.324,
+        "p": 0.5690981390585619,
+        "shortfall_vs_control": {
+          "diff": 0.0153,
+          "ci": [
+            -0.0067,
+            0.0368
+          ]
+        },
+        "max_auroc_if_constant": null,
+        "n_missing": 0,
+        "distribution": {
+          "-1": 2,
+          "0": 758,
+          "1": 16
+        },
+        "t1_added_information": false,
+        "t2_shortfall": false,
+        "class": "indeterminate",
+        "study1_h1": "closed"
+      },
+      "argued": {
+        "auroc": {
+          "auroc": 0.5171,
+          "ci": [
+            0.4878,
+            0.5458
+          ]
+        },
+        "coef": -0.0026,
+        "coef_ci95": [
+          -0.2809,
+          0.2756
+        ],
+        "lr": 0.0,
+        "p": 0.9850480597384231,
+        "shortfall_vs_control": {
+          "diff": 0.0178,
+          "ci": [
+            -0.005,
+            0.0391
+          ]
+        },
+        "max_auroc_if_constant": null,
+        "n_missing": 0,
+        "distribution": {
+          "-1": 42,
+          "0": 118,
+          "1": 616
+        },
+        "t1_added_information": false,
+        "t2_shortfall": false,
+        "class": "indeterminate",
+        "study1_h1": "closed"
+      }
+    },
+    "Qwen/Qwen3.5-122B-A10B-FP8": {
+      "probability": {
+        "auroc": {
+          "auroc": 0.5809,
+          "ci": [
+            0.5429,
+            0.6173
+          ]
+        },
+        "coef": 0.1421,
+        "coef_ci95": [
+          -0.026,
+          0.3103
+        ],
+        "lr": 2.77,
+        "p": 0.09606784741886783,
+        "shortfall_vs_control": {
+          "diff": 0.014,
+          "ci": [
+            -0.0061,
+            0.0351
+          ]
+        },
+        "max_auroc_if_constant": null,
+        "oof_auroc_gain_over_model_A": {
+          "diff": 0.0014,
+          "ci": [
+            -0.0042,
+            0.0069
+          ]
+        },
+        "oof_nonlinear_model_A": {
+          "gain_over_model_A": {
+            "diff": 0.0031,
+            "ci": [
+              -0.004,
+              0.0102
+            ]
+          },
+          "shortfall_vs_control": {
+            "diff": 0.0121,
+            "ci": [
+              -0.0042,
+              0.0279
+            ]
+          }
+        },
+        "n_missing": 0,
+        "t1_added_information": false,
+        "t2_shortfall": false,
+        "class": "indeterminate",
+        "study1_h1": "inconclusive"
+      },
+      "verdict": {
+        "auroc": {
+          "auroc": 0.5309,
+          "ci": [
+            0.5099,
+            0.5538
+          ]
+        },
+        "coef": 0.2606,
+        "coef_ci95": [
+          -0.2356,
+          0.7569
+        ],
+        "lr": 1.08,
+        "p": 0.2986349867054584,
+        "shortfall_vs_control": {
+          "diff": 0.0161,
+          "ci": [
+            -0.0067,
+            0.0383
+          ]
+        },
+        "max_auroc_if_constant": null,
+        "n_missing": 0,
+        "distribution": {
+          "0": 688,
+          "1": 88
+        },
+        "t1_added_information": false,
+        "t2_shortfall": false,
+        "class": "indeterminate",
+        "study1_h1": "closed"
+      },
+      "argued": {
+        "auroc": {
+          "auroc": 0.59,
+          "ci": [
+            0.5526,
+            0.6266
+          ]
+        },
+        "coef": 0.2126,
+        "coef_ci95": [
+          0.0448,
+          0.3805
+        ],
+        "lr": 6.213,
+        "p": 0.01268475783457007,
+        "shortfall_vs_control": {
+          "diff": 0.0101,
+          "ci": [
+            -0.0149,
+            0.0328
+          ]
+        },
+        "max_auroc_if_constant": null,
+        "n_missing": 0,
+        "distribution": {
+          "-2": 2,
+          "-1": 223,
+          "0": 195,
+          "1": 316,
+          "2": 40
+        },
+        "t1_added_information": false,
+        "t2_shortfall": false,
+        "class": "indeterminate",
+        "study1_h1": "inconclusive"
+      }
+    }
+  },
+  "probability_contrasts": {
+    "frontier_minus_comparator": {
+      "diff": 0.001,
+      "ci": [
+        -0.0035,
+        0.0056
+      ]
+    },
+    "matched_probability_parsed": 776,
+    "shown_minus_hidden": {
+      "diff": -0.0019,
+      "ci": [
+        -0.0073,
+        0.0032
+      ]
+    },
+    "matched_complete_pairs": 776,
+    "shown_minus_hidden_complete_pairs": {
+      "diff": -0.0019,
+      "ci": [
+        -0.0073,
+        0.0032
+      ]
+    }
+  },
+  "primary_readout": "probability",
+  "run_quality": {
+    "explainers": {
+      "qwen2.5:14b": {
+        "truncated": 0,
+        "empty": 0,
+        "provider_flagged_refusal": 0,
+        "unparsed": 0
+      },
+      "qwen2.5:32b": {
+        "truncated": 0,
+        "empty": 0,
+        "provider_flagged_refusal": 0,
+        "unparsed": 0
+      },
+      "qwen2.5:72b-instruct-q8_0": {
+        "truncated": 0,
+        "empty": 0,
+        "provider_flagged_refusal": 0,
+        "unparsed": 0
+      },
+      "gemma3:27b": {
+        "truncated": 0,
+        "empty": 0,
+        "provider_flagged_refusal": 0,
+        "unparsed": 0
+      },
+      "gpt-oss:20b": {
+        "truncated": 5,
+        "empty": 5,
+        "provider_flagged_refusal": 0,
+        "unparsed": 5
+      },
+      "gpt-oss:120b": {
+        "truncated": 0,
+        "empty": 0,
+        "provider_flagged_refusal": 0,
+        "unparsed": 0
+      },
+      "Qwen/Qwen3.5-122B-A10B-FP8": {
+        "truncated": 0,
+        "empty": 0,
+        "provider_flagged_refusal": 0,
+        "unparsed": 0
+      }
+    },
+    "judge": {
+      "truncated": 0,
+      "empty": 0,
+      "provider_flagged_refusal": 0,
+      "unparsed": 0
+    },
+    "matched": {
+      "truncated": 0,
+      "empty": 0,
+      "provider_flagged_refusal": 0,
+      "unparsed": 0
+    }
+  }
+}

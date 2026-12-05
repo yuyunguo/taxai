@@ -1,0 +1,32 @@
+{
+  "n_cases": 776,
+  "events": 388,
+  "linear": {
+    "heldout_auroc_model_A": 0.7161,
+    "heldout_auroc_model_A_plus_B": 0.7315,
+    "heldout_auprc_model_A": 0.6863,
+    "heldout_auprc_model_A_plus_B": 0.712,
+    "gain_B_over_A": {
+      "diff": 0.0154,
+      "ci": [
+        0.0007,
+        0.0303
+      ]
+    },
+    "readout_independent": true
+  },
+  "spline": {
+    "heldout_auroc_model_A": 0.7118,
+    "heldout_auroc_model_A_plus_B": 0.727,
+    "heldout_auprc_model_A": 0.674,
+    "heldout_auprc_model_A_plus_B": 0.7038,
+    "gain_B_over_A": {
+      "diff": 0.0152,
+      "ci": [
+        -0.0005,
+        0.0307
+      ]
+    },
+    "readout_independent": true
+  }
+}

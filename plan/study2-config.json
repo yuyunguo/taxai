@@ -1,0 +1,25 @@
+{
+  "threshold": 0.0647,
+  "sample_seed": 2026,
+  "n_events": 1000,
+  "sample_years": ["2008 - 2010", "2011 - 2013", "2014 - 2016", "2017 - 2019", "2020 - 2022"],
+  "explainers": [
+    {"tag": "qwen2.5:14b", "family": "qwen2.5"},
+    {"tag": "qwen2.5:32b", "family": "qwen2.5"},
+    {"tag": "qwen2.5:72b-instruct-q8_0", "family": "qwen2.5", "gpus": 2},
+    {"tag": "gemma3:27b", "family": "gemma3"},
+    {"tag": "gpt-oss:20b", "family": "gpt-oss", "num_ctx": 16384},
+    {"tag": "gpt-oss:120b", "family": "gpt-oss", "num_ctx": 16384},
+    {"tag": "Qwen/Qwen3.5-122B-A10B-FP8", "family": "qwen3.5", "gpus": 4, "backend": "vllm"}
+  ],
+  "frontier_model": "Qwen/Qwen3.5-122B-A10B-FP8",
+  "frontier_comparator": "qwen2.5:72b-instruct-q8_0",
+  "conditions": ["taxai", "elicit_no_pred"],
+  "judge_model": "llama3.3:70b-instruct-q8_0",
+  "judge_gpus": 2,
+  "primary_readout": "probability",
+  "llm_seed": 42,
+  "alpha": 0.05,
+  "n_boot": 1000,
+  "boot_seed": 42
+}
