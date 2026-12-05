@@ -136,3 +136,18 @@ e280620cbba807c2b79552a1fbe5f416344b3e4024a36812f273d3e5c45f1e55) replaces the 1
 - Also reported: raw agreement (judge vs each clinician; clinician vs clinician), the judge
   share of "Higher", confusion tables, and items on which the judge and a clinician chose
   opposite directions.
+
+## 2026-12-05 — Optional third clinician rater, rule fixed before any scoring (17:05 ET)
+
+- **Change:** a third workbook, rating_sheet_C.xlsx, was generated from the hashed items_light.csv (the same 42 items and order as A and B). It will be used only if a third clinician (a fellow) is available. Sheets A and B and the item file are unchanged (hashes as recorded above).
+- **Rule if three sheets are returned:**
+  - primary statistic = mean judge-vs-clinician AC1 over all three clinicians;
+  - clinician reference = mean pairwise clinician AC1;
+  - share "higher" pooled over all three;
+  - thresholds unchanged (lower CI ≥ 0.40; within 0.15 of the clinician reference; majority-higher if lower CI > 0.50).
+- **Two sheets:** the result is identical to the original two-rater rule.
+- **Partial returns:** a third sheet is analyzed only if it is returned complete; it is never dropped after its ratings are seen.
+- **Timing:** no sheet had been returned or scored when this rule was fixed.
+- **Hashes (SHA-256):**
+  - rating_sheet_C.xlsx: de531bc250261f2fadae32aef1847fe7df0fb5842ba0e32584a8a66c1998cb70
+  - src/study2/clinician_check_light.py: 9c754d3d6fe3cbcee59db6eb140c2a809e5ae41be35e28eab75da40dbc559274

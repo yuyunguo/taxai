@@ -6,7 +6,8 @@ first six items of each explainer in sheet order. Selection uses the explainer l
 the judge score. Everything runs on the workstation; the sheets are MIMIC data.
 
     draw   write rater workbooks A and B, the private key, and a manifest with SHA-256 hashes
-    score  read the two completed workbooks and write aggregate agreement JSON
+    add-sheet  write one more workbook (e.g. C) from the hashed items; A and B unchanged
+    score  read the completed workbooks (two, or three with --rater-c) and write aggregate JSON
 
 Usage:
     python -m src.study2.clinician_check_light draw --dir data_v2/study2/clinician_check
@@ -20,6 +21,7 @@ import csv
 import hashlib
 import json
 import logging
+from itertools import combinations
 from pathlib import Path
 from typing import Dict, List, Optional, Sequence
 
@@ -151,52 +153,84 @@ def _boot(stat, n: int, n_boot: int, seed: int) -> List[float]:
 
 
 def agreement(judge: Dict[str, int], rater_a: Dict[str, int], rater_b: Dict[str, int],
+              rater_c: Optional[Dict[str, int]] = None,
               n_boot: int = 2000, seed: int = 42) -> Dict[str, object]:
     """Prespecified light analysis; aggregate output only (item IDs, no case IDs).
 
-    The judge's -2..+2 score is reduced to its direction (-1/0/+1) before comparison.
+    The judge's -2..+2 score is reduced to its direction (-1/0/+1) before comparison. With an
+    optional third rater (rule fixed 2026-12-05, before any scoring), the primary statistic is
+    the mean judge-vs-clinician AC1 over all clinicians, the clinician reference is the mean
+    pairwise clinician AC1, and the share 'higher' is pooled over all clinicians. With two
+    raters the result is identical to the original two-rater rule.
 
     Raises:
-        ValueError: if the three score sets do not cover the same items.
+        ValueError: if the score sets do not cover the same items.
     """
-    if not (set(judge) == set(rater_a) == set(rater_b)):
+    raters = {"A": rater_a, "B": rater_b}
+    if rater_c is not None:
+        raters["C"] = rater_c
+    if any(set(r) != set(judge) for r in raters.values()):
         raise ValueError("judge and rater sheets cover different items")
     ids = sorted(judge)
     j = np.sign(np.array([judge[i] for i in ids]))
-    a = np.array([rater_a[i] for i in ids])
-    b = np.array([rater_b[i] for i in ids])
+    x = {k: np.array([r[i] for i in ids]) for k, r in raters.items()}
+    pairs = list(combinations(x, 2))
     n = len(ids)
 
     def primary(ix: np.ndarray) -> float:
-        return (gwet_ac1(j[ix], a[ix]) + gwet_ac1(j[ix], b[ix])) / 2
+        return float(np.mean([gwet_ac1(j[ix], v[ix]) for v in x.values()]))
+
+    def clinician(ix: np.ndarray) -> float:
+        return float(np.mean([gwet_ac1(x[p][ix], x[q][ix]) for p, q in pairs]))
 
     def pooled_higher(ix: np.ndarray) -> float:
-        return float((np.concatenate([a[ix], b[ix]]) == 1).mean())
+        return float((np.concatenate([v[ix] for v in x.values()]) == 1).mean())
 
     every = np.arange(n)
     prim = {"ac1": round(primary(every), 3), "ci": _boot(primary, n, n_boot, seed)}
-    clin = {"ac1": round(gwet_ac1(a, b), 3), "ci": _boot(lambda ix: gwet_ac1(a[ix], b[ix]), n, n_boot, seed)}
+    clin = {"ac1": round(clinician(every), 3), "ci": _boot(clinician, n, n_boot, seed)}
     higher = {"share": round(pooled_higher(every), 3), "ci": _boot(pooled_higher, n, n_boot, seed)}
-    confusion = {r: {str(jv): {str(cv): int(((j == jv) & (x == cv)).sum()) for cv in CATS} for jv in CATS}
-                 for r, x in (("rater_A", a), ("rater_B", b))}
-    opposite = [ids[k] for k in range(n) if j[k] * a[k] == -1 or j[k] * b[k] == -1]
+    confusion = {f"rater_{k}": {str(jv): {str(cv): int(((j == jv) & (v == cv)).sum()) for cv in CATS}
+                                for jv in CATS} for k, v in x.items()}
+    opposite = [ids[m] for m in range(n) if any(j[m] * v[m] == -1 for v in x.values())]
     validated = bool(prim["ci"][0] is not None and prim["ci"][0] >= AC1_FLOOR
                      and prim["ac1"] >= clin["ac1"] - AC1_MARGIN)
-    return {"n_items": n,
-            "primary_judge_vs_clinicians_mean_ac1": prim,
-            "clinician_vs_clinician_ac1": clin,
-            "agreement_judge_vs_A": round(float((j == a).mean()), 3),
-            "agreement_judge_vs_B": round(float((j == b).mean()), 3),
-            "agreement_clinicians": round(float((a == b).mean()), 3),
-            "judge_share_higher": round(float((j == 1).mean()), 3),
-            "clinician_share_higher_pooled": higher,
-            "confusion_judge_rows_rater_cols": confusion,
-            "items_with_opposite_direction": opposite,
-            "rule": f"validated if lower CI of primary AC1 >= {AC1_FLOOR} and primary AC1 >= "
-                    f"clinician AC1 - {AC1_MARGIN}; majority-higher claim supported if the lower CI "
-                    f"of the pooled clinician share 'higher' > {MAJORITY}",
-            "validated_for_direction": validated,
-            "majority_higher_supported": bool(higher["ci"][0] is not None and higher["ci"][0] > MAJORITY)}
+    res: Dict[str, object] = {"n_items": n, "n_raters": len(x),
+                              "primary_judge_vs_clinicians_mean_ac1": prim,
+                              "clinician_vs_clinician_ac1": clin}
+    for k, v in x.items():
+        res[f"agreement_judge_vs_{k}"] = round(float((j == v).mean()), 3)
+    res["agreement_clinicians"] = round(float(np.mean([(x[p] == x[q]).mean() for p, q in pairs])), 3)
+    if len(pairs) > 1:
+        res["clinician_pairwise_ac1"] = {f"{p}-{q}": round(gwet_ac1(x[p], x[q]), 3) for p, q in pairs}
+    res.update({"judge_share_higher": round(float((j == 1).mean()), 3),
+                "clinician_share_higher_pooled": higher,
+                "confusion_judge_rows_rater_cols": confusion,
+                "items_with_opposite_direction": opposite,
+                "rule": f"validated if lower CI of primary AC1 (mean over clinicians) >= {AC1_FLOOR} and "
+                        f"primary AC1 >= mean pairwise clinician AC1 - {AC1_MARGIN}; majority-higher claim "
+                        f"supported if the lower CI of the pooled clinician share 'higher' > {MAJORITY}",
+                "validated_for_direction": validated,
+                "majority_higher_supported": bool(higher["ci"][0] is not None and higher["ci"][0] > MAJORITY)})
+    return res
+
+
+def _add_sheet(args: argparse.Namespace) -> None:
+    """Write one more rating workbook from the hashed item file; A and B are left untouched."""
+    out = args.dir / "light"
+    manifest_path = out / "manifest_light.json"
+    manifest = json.loads(manifest_path.read_text())
+    if _sha256(out / "items_light.csv") != manifest["sha256"]["items_light.csv"]:
+        raise ValueError("items_light.csv no longer matches its manifest hash")
+    name = f"rating_sheet_{args.rater}.xlsx"
+    if (out / name).exists():
+        raise FileExistsError(f"{name} already exists")
+    with open(out / "items_light.csv", newline="") as f:
+        items = list(csv.DictReader(f))
+    write_workbook(items, out / name, args.rater)
+    manifest["sha256"][name] = _sha256(out / name)
+    manifest_path.write_text(json.dumps(manifest, indent=2))
+    logger.info(f"wrote {name}; sha256 {manifest['sha256'][name]}")
 
 
 def _draw(args: argparse.Namespace) -> None:
@@ -230,7 +264,8 @@ def _draw(args: argparse.Namespace) -> None:
 def _score(args: argparse.Namespace) -> None:
     with open(args.dir / "light" / "key_light_private.csv", newline="") as f:
         judge = {r["item_id"]: int(r["judge_score"]) for r in csv.DictReader(f)}
-    res = agreement(judge, read_workbook(args.rater_a), read_workbook(args.rater_b))
+    rater_c = read_workbook(args.rater_c) if args.rater_c else None
+    res = agreement(judge, read_workbook(args.rater_a), read_workbook(args.rater_b), rater_c)
     args.out.write_text(json.dumps(res, indent=2))
     logger.info(f"wrote {args.out}; validated_for_direction={res['validated_for_direction']}")
 
@@ -244,9 +279,13 @@ def main(argv: Optional[List[str]] = None) -> None:
     s.add_argument("--dir", type=Path, required=True)
     s.add_argument("--rater-a", type=Path, required=True)
     s.add_argument("--rater-b", type=Path, required=True)
+    s.add_argument("--rater-c", type=Path, default=None, help="optional third clinician")
     s.add_argument("--out", type=Path, required=True)
+    a = sub.add_parser("add-sheet")
+    a.add_argument("--dir", type=Path, required=True)
+    a.add_argument("--rater", required=True)
     args = ap.parse_args(argv)
-    _draw(args) if args.cmd == "draw" else _score(args)
+    {"draw": _draw, "score": _score, "add-sheet": _add_sheet}[args.cmd](args)
 
 
 if __name__ == "__main__":

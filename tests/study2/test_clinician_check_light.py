@@ -67,3 +67,20 @@ def test_agreement_rule_and_aggregate_only():
     with pytest.raises(ValueError):
         agreement(judge, rater, {})
     assert set(CHOICES) == {"Lower", "Consistent", "Higher"}
+
+
+def test_third_rater_rule():
+    """Two raters give the original result; an identical third rater keeps perfect agreement."""
+    from src.study2.clinician_check_light import agreement
+    ids = [f"I{k:03d}" for k in range(30)]
+    rng = np.random.default_rng(0)
+    judge = {i: int(v) for i, v in zip(ids, rng.choice([-2, -1, 0, 1, 2], 30))}
+    a = {i: int(np.sign(v)) for i, v in judge.items()}
+    b = dict(a); b[ids[0]] = -a[ids[0]] if a[ids[0]] else 1
+    two = agreement(judge, a, b, n_boot=200)
+    assert two["n_raters"] == 2 and "clinician_pairwise_ac1" not in two
+    three = agreement(judge, a, b, dict(a), n_boot=200)
+    assert three["n_raters"] == 3 and set(three["clinician_pairwise_ac1"]) == {"A-B", "A-C", "B-C"}
+    assert three["primary_judge_vs_clinicians_mean_ac1"]["ac1"] >= two["primary_judge_vs_clinicians_mean_ac1"]["ac1"]
+    with pytest.raises(ValueError):
+        agreement(judge, a, b, {ids[0]: 0})
