@@ -108,3 +108,31 @@ instructions.md has SHA-256 dcccf21bede3d385b671c36283b77d7c341027e6b3eb974175c5
 Primary statistic: quadratic-weighted kappa between the judge and the mean clinician rating (halves
 rounded away from zero), with a 2,000-resample item-bootstrap 95% CI. The judge counts as validated
 for direction if the lower bound is >= 0.40 and the kappa is >= the clinician-clinician kappa - 0.15.
+
+## 2026-12-05 — Clinician check made lighter before any scoring
+
+At 16:40 ET, before any rater sheet was distributed or scored, the clinician check was reduced
+to fit the raters' time (about 30 minutes each instead of 2-3 hours).
+`src/study2/clinician_check_light.py` (SHA-256
+e280620cbba807c2b79552a1fbe5f416344b3e4024a36812f273d3e5c45f1e55) replaces the 140-item protocol.
+
+- Items: 42, nested in the hashed 140-item draw. The rule takes the first six items of each
+  explainer in sheet order and uses the explainer label only, never the judge score.
+- Scale: three choices (Lower / Consistent / Higher), the direction the manuscript claims. The
+  judge's -2..+2 score is reduced to its sign before comparison.
+- Sheets: one-tab Excel workbooks with a dropdown per item, identical for raters A and B. SHA-256:
+  items_light.csv abcd47c92b4def6ada894068065f387dcf1aa2dc33be665f75d6c2dfe6985934;
+  key_light_private.csv 48f6b27fc79298a85947bf4597ed42b2a070d5539c1fa6e9f6da304ff0dc1b99
+  (stays on the workstation); rating_sheet_A.xlsx
+  e9021d7960d0226a4eb14e9a720d7662f89f8f8ffa0a840541469d6e98c71b76; rating_sheet_B.xlsx
+  1bc2079ddaaef7f6fb1dd4438da87e606970f1c0b629e56a24739169aa6298d6.
+- Primary statistic: Gwet's AC1 between the judge's direction and each clinician, averaged over
+  the two clinicians, with a 2,000-resample item-bootstrap 95% CI (seed 42). AC1 replaces
+  weighted kappa because the judge's scores are concentrated in one category.
+- Rule: the judge counts as validated for direction if the lower CI limit of the primary AC1 is
+  >= 0.40 and the primary AC1 is no more than 0.15 below the clinician-clinician AC1. The claim
+  that most explanations argue for higher risk is supported if the lower CI limit of the pooled
+  clinician share of "Higher" exceeds 0.50.
+- Also reported: raw agreement (judge vs each clinician; clinician vs clinician), the judge
+  share of "Higher", confusion tables, and items on which the judge and a clinician chose
+  opposite directions.

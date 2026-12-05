@@ -34,8 +34,8 @@ All language models ran on local hardware: Study 1 through [Ollama](https://olla
 | `cluster/study2/` | Slurm and serving scripts for the GPU cluster (institutional paths replaced by placeholders) |
 | `scripts/` | Figure and table generation from the aggregate results |
 | `results_v2/` | Aggregate results only (JSON); these are the inputs to `scripts/` |
-| `plan/` | Registered and hashed analysis plans, hash files, and deviation logs; `plan/study2-*` for Study 2; `plan/study2-clinician-check/` for the clinician-check instructions and the hashes of the rater materials |
-| `tests/` | Unit tests for the faithfulness measures; `tests/study2/` for Study 2 (24 tests) |
+| `plan/` | Registered and hashed analysis plans, hash files, and deviation logs; `plan/study2-*` for Study 2; `plan/study2-clinician-check/` for the clinician-check instructions and the hashes of the rater materials (140-item draw and the 42-item sheets used) |
+| `tests/` | Unit tests for the faithfulness measures; `tests/study2/` for Study 2 (29 tests) |
 
 ## Environment
 
@@ -112,8 +112,9 @@ python -m src.study2.analyzer_gain --config plan/study2-config.json --key data_v
   --runs data_v2/study2/runs --out data_v2/study2/analyzer_gain.json      # held-out gain of model B over A
 python -m src.study2.clinician_check draw --runs data_v2/study2/runs --prompts data_v2/study2/prompts.jsonl \
   --out data_v2/study2/clinician_check                             # clinician-check subset (seed 2027)
-python -m src.study2.clinician_check score --dir data_v2/study2/clinician_check --rater-a <sheet A> \
-  --rater-b <sheet B> --out data_v2/study2/clinician_check/agreement.json   # after both sheets are returned
+python -m src.study2.clinician_check_light draw --dir data_v2/study2/clinician_check   # 42-item, three-choice Excel sheets (used)
+python -m src.study2.clinician_check_light score --dir data_v2/study2/clinician_check --rater-a <workbook A> \
+  --rater-b <workbook B> --out data_v2/study2/clinician_check/light/agreement.json   # after both sheets are returned
 
 # 10. Study 2 figures and Supplementary Note 12 tables (aggregate results only)
 python scripts/gen_figures_v5.py

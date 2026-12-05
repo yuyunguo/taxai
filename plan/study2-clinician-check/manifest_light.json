@@ -1,0 +1,12 @@
+{
+  "nested_in": "rater_A.csv (sha256 in ../manifest.json)",
+  "per_model": 6,
+  "n_items": 42,
+  "rule": "first six items per explainer in sheet order",
+  "sha256": {
+    "items_light.csv": "abcd47c92b4def6ada894068065f387dcf1aa2dc33be665f75d6c2dfe6985934",
+    "key_light_private.csv": "48f6b27fc79298a85947bf4597ed42b2a070d5539c1fa6e9f6da304ff0dc1b99",
+    "rating_sheet_A.xlsx": "e9021d7960d0226a4eb14e9a720d7662f89f8f8ffa0a840541469d6e98c71b76",
+    "rating_sheet_B.xlsx": "1bc2079ddaaef7f6fb1dd4438da87e606970f1c0b629e56a24739169aa6298d6"
+  }
+}
