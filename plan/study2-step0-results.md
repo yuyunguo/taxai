@@ -33,7 +33,7 @@ Enriched 1:1 (358 cases): C1 0.559 [0.509, 0.610]; C2 0.571; C4 LR 12.4, p 0.000
 ## Reading
 1. Even a perfect three-way use of model B's information reaches only 0.573 among LOW patients at
    risk. Any absolute verdict threshold near 0.60 is unattainable; Study 1's H1 threshold could not
-   have been met by any explainer in this population (confirms review M1).
+   have been met by any explainer in this population (Study 1 limitation).
 2. Model B's probability carries information beyond model A that the instrument detects strongly
    (LR p 2e-10), although AUROC barely differs. The base model already recalibrates logit(pA)
    linearly, so this is information beyond pA that the ranking metric barely registers.
