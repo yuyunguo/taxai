@@ -6,7 +6,7 @@ Code, analysis plans, and aggregate results for:
 >
 > Code maintainer: Yunguo Yu (yuyunguo@gmail.com). Corresponding author: Antonio Jorge Forte (ajvforte@yahoo.com.br).
 
-**Pre-registration:** OSF, doi:[10.17605/OSF.IO/HBWN6](https://doi.org/10.17605/OSF.IO/HBWN6), registered 8 October 2026 (Study 1). The pre-specified addendum was added as an update on 10 October 2026. The Study 2 design, configuration, and code were fixed and hashed before any Study 2 explanation was generated (4 December 2026); the registration is revised with the Study 2 design and its dated deviations (`plan/study2-deviations.md`).
+**Pre-registration:** OSF, doi:[10.17605/OSF.IO/HBWN6](https://doi.org/10.17605/OSF.IO/HBWN6), registered 8 October 2026 (Study 1). The pre-specified addendum was added as an update on 10 October 2026. The Study 2 design, configuration, and code were fixed and hashed before any Study 2 explanation was generated (4 December 2026); the Study 2 design and its dated deviations (`plan/study2-deviations.md`) were added to the same registration as an update on 5 December 2026, after the Study 2 analysis.
 
 **Two studies.** Study 1 (registered; `src/pipeline_v2/`) audited five explainers' verdicts in 400 LOW-label patients. Study 2 (corrected confirmatory audit, the lead result; `src/study2/`) used only patients still in the ICU, checked that the instrument registers the trajectory signal before scoring any explainer, read each explainer's elicited probability as the primary readout, added a judge agent that scores the argued direction of each explanation with its verdict removed, and audited seven open-weight explainers (14 to 122 billion parameters) in 776 patients (388 events).
 
