@@ -2,7 +2,7 @@
 
 Code, analysis plans, and aggregate results for:
 
-> Yu Y\*, Malena CR\*, Collaco BG, Wood NG, Leibovich BC, Forte AJ. *A multi-agent audit locates where trajectory information is lost between ICU risk models and language-model explainers.* (Manuscript in submission.) \*Equal contribution.
+> Yu Y\*, Malena CR\*, Collaco BG, Wood NG, Leibovich BC, Forte AJ. *A multi-agent audit shows that language-model explainers pass on little of the trajectory information in ICU risk models.* (Manuscript in submission.) \*Equal contribution.
 >
 > Code maintainer: Yunguo Yu (yuyunguo@gmail.com). Corresponding author: Antonio Jorge Forte (ajvforte@yahoo.com.br).
 
@@ -115,6 +115,12 @@ python -m src.study2.clinician_check draw --runs data_v2/study2/runs --prompts d
 python -m src.study2.clinician_check_light draw --dir data_v2/study2/clinician_check   # 42-item, three-choice Excel sheets (used)
 python -m src.study2.clinician_check_light score --dir data_v2/study2/clinician_check --rater-a <workbook A> \
   --rater-b <workbook B> --out data_v2/study2/clinician_check/light/agreement.json   # after both sheets are returned
+# Post hoc (plans hashed before computation): calendar-period sensitivity and chart check
+python -m src.study2.posthoc_period --config plan/study2-config.json --key data_v2/study2/cases_key.parquet \
+  --cohort <cohort.parquet> --runs data_v2/study2/runs --matched-runs <matched-arm runs> \
+  --full-results data_v2/study2/study2_results.json --out data_v2/study2/posthoc_period.json
+PGPASSWORD=... python -m src.study2.posthoc_channel0 --key data_v2/study2/cases_key.parquet \
+  --out data_v2/study2/posthoc_channel0.json                       # model B refitted on chart-displayed values
 
 # 10. Study 2 figures and Supplementary Note 12 tables (aggregate results only)
 python scripts/gen_figures_v5.py
@@ -148,6 +154,9 @@ shasum -a 256 -c <(grep -E '^[0-9a-f]{64}' plan/posthoc-reint-within.sha256)
 shasum -a 256 -c <(grep -E '^[0-9a-f]{64}' plan/posthoc-crossfit-refined.sha256)
 shasum -a 256 -c <(grep -E '^[0-9a-f]{64}' plan/study2-step0-feasibility.sha256)
 shasum -a 256 -c <(grep -E '^[0-9a-f]{64}' plan/study2-production.sha256)
+shasum -a 256 -c <(grep -E '^[0-9a-f]{64}' plan/posthoc-study2-period.sha256)
+shasum -a 256 -c <(grep -E '^[0-9a-f]{64}' plan/posthoc-study2-channel0.sha256)
+shasum -a 256 -c <(grep -E '^[0-9a-f]{64}' plan/posthoc-study2-channel0-amendment1.sha256)
 ```
 
 | Hash file | Frozen | Covers |
@@ -164,6 +173,9 @@ shasum -a 256 -c <(grep -E '^[0-9a-f]{64}' plan/study2-production.sha256)
 | `study2-step0-feasibility.sha256` | 2026-12-04 09:43:14 EST | Study 2 Step 0: readout choice (plan and code) |
 | `study2-freeze.sha256` | 2026-12-04, before generation | First Study 2 freeze; superseded by the production manifest (see the deviation log) |
 | `study2-production.sha256` | 2026-12-04, before any patient job | Study 2 design, configuration, code, and cluster scripts as run |
+| `posthoc-study2-period.sha256` | 2026-12-06 09:49:13 EST | Study 2 calendar-period sensitivity (2008–2016 only; period-adjusted T1; era detectability) |
+| `posthoc-study2-channel0.sha256` | 2026-12-06 11:05:12 EST | Study 2 chart check: model B refitted on the values the chart displays |
+| `posthoc-study2-channel0-amendment1.sha256` | 2026-12-06 11:11:20 EST | Amendment 1: the chart's rounding rule, after the first run stopped at the fidelity check (no model fitted) |
 | `frozen-artifacts-v3.sha256` | 2026-10-01 23:18 EDT, Amendment A1 23:24 EDT | Language-model reader analysis |
 | `info-ceiling-test.sha256`, `gate1-other-outcomes.sha256` | before computation | Gate 1 plans |
 | `generator-check.sha256`, `gate2-imv.sha256` | before computation | Exploratory Gate 2 tests, disclosed in the registration |
