@@ -84,3 +84,18 @@ def test_third_rater_rule():
     assert three["primary_judge_vs_clinicians_mean_ac1"]["ac1"] >= two["primary_judge_vs_clinicians_mean_ac1"]["ac1"]
     with pytest.raises(ValueError):
         agreement(judge, a, b, {ids[0]: 0})
+
+
+def test_fourth_rater_rule():
+    """Four raters give six clinician pairs; the primary AC1 is the mean over all four."""
+    from src.study2.clinician_check_light import agreement, gwet_ac1
+    ids = [f"I{k:03d}" for k in range(30)]
+    rng = np.random.default_rng(1)
+    judge = {i: int(v) for i, v in zip(ids, rng.choice([-2, -1, 0, 1, 2], 30))}
+    raters = [{i: int(v) for i, v in zip(ids, rng.choice([-1, 0, 1], 30))} for _ in range(4)]
+    four = agreement(judge, *raters, n_boot=200)
+    assert four["n_raters"] == 4 and len(four["clinician_pairwise_ac1"]) == 6
+    j = np.sign([judge[i] for i in sorted(ids)])
+    expect = np.mean([gwet_ac1(j, np.array([r[i] for i in sorted(ids)])) for r in raters])
+    assert abs(four["primary_judge_vs_clinicians_mean_ac1"]["ac1"] - round(expect, 3)) < 1e-9
+    assert four["agreement_judge_vs_D"] == round(float(np.mean([np.sign(judge[i]) == raters[3][i] for i in ids])), 3)

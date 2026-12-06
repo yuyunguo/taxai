@@ -151,3 +151,17 @@ e280620cbba807c2b79552a1fbe5f416344b3e4024a36812f273d3e5c45f1e55) replaces the 1
 - **Hashes (SHA-256):**
   - rating_sheet_C.xlsx: de531bc250261f2fadae32aef1847fe7df0fb5842ba0e32584a8a66c1998cb70
   - src/study2/clinician_check_light.py: 9c754d3d6fe3cbcee59db6eb140c2a809e5ae41be35e28eab75da40dbc559274
+
+## 2026-12-05 — Four clinician raters planned (C.R.M. plus three clinical fellows), fixed before any scoring (23:03 ET)
+
+- **Change:** the corresponding author agreed that three clinical fellows rate in addition to C.R.M., so four sheets (A–D) are planned. A fourth workbook, rating_sheet_D.xlsx, was generated from the hashed items_light.csv (the same 42 items in the same order). Sheets A, B, and C and the item file are unchanged (hashes as recorded above). The scoring code gained an optional `--rater-d`; the analysis is unchanged.
+- **Rule:** the averaging rule fixed at 17:05 ET applies to any number of complete sheets:
+  - primary statistic = mean judge-vs-clinician AC1 over all clinicians who return a complete sheet;
+  - clinician reference = mean pairwise clinician AC1;
+  - share "higher" pooled over all of them;
+  - thresholds unchanged (lower CI ≥ 0.40; within 0.15 of the clinician reference; majority-higher if lower CI > 0.50).
+- **Partial returns:** a sheet is analyzed only if it is returned complete; no complete sheet is dropped after its ratings are seen. If fewer than four are returned, the manuscript reports the number used.
+- **Timing:** no sheet had been returned or scored when this rule was fixed (no agreement output exists).
+- **Hashes (SHA-256):**
+  - rating_sheet_D.xlsx: e4034632b80bee27bca24ebbc5fef2abe71a094bb2b6393a0067b5b5ea982811
+  - src/study2/clinician_check_light.py: bd9cde0a4f0149d86ab63aa79ad0a6fba50bb7433075d090c358d1ba4351fd3e

@@ -2,7 +2,7 @@
 
 Code, analysis plans, and aggregate results for:
 
-> Yu Y\*, Malena CR\*, Collaco BG, Prabha S, Wood NG, Leibovich BC, Forte AJ. *A multi-agent audit locates where trajectory information is lost between ICU risk models and language-model explainers.* (Manuscript in submission.) \*Equal contribution.
+> Yu Y\*, Malena CR\*, Collaco BG, Wood NG, Leibovich BC, Forte AJ. *A multi-agent audit locates where trajectory information is lost between ICU risk models and language-model explainers.* (Manuscript in submission.) \*Equal contribution.
 >
 > Code maintainer: Yunguo Yu (yuyunguo@gmail.com). Corresponding author: Antonio Jorge Forte (ajvforte@yahoo.com.br).
 

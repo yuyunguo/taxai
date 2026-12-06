@@ -7,7 +7,7 @@ the judge score. Everything runs on the workstation; the sheets are MIMIC data.
 
     draw   write rater workbooks A and B, the private key, and a manifest with SHA-256 hashes
     add-sheet  write one more workbook (e.g. C) from the hashed items; A and B unchanged
-    score  read the completed workbooks (two, or three with --rater-c) and write aggregate JSON
+    score  read the completed workbooks (A and B, plus C and D when returned) and write aggregate JSON
 
 Usage:
     python -m src.study2.clinician_check_light draw --dir data_v2/study2/clinician_check
@@ -154,11 +154,12 @@ def _boot(stat, n: int, n_boot: int, seed: int) -> List[float]:
 
 def agreement(judge: Dict[str, int], rater_a: Dict[str, int], rater_b: Dict[str, int],
               rater_c: Optional[Dict[str, int]] = None,
+              rater_d: Optional[Dict[str, int]] = None,
               n_boot: int = 2000, seed: int = 42) -> Dict[str, object]:
     """Prespecified light analysis; aggregate output only (item IDs, no case IDs).
 
     The judge's -2..+2 score is reduced to its direction (-1/0/+1) before comparison. With an
-    optional third rater (rule fixed 2026-12-05, before any scoring), the primary statistic is
+    optional third or fourth rater (rule fixed 2026-12-05, before any scoring), the primary statistic is
     the mean judge-vs-clinician AC1 over all clinicians, the clinician reference is the mean
     pairwise clinician AC1, and the share 'higher' is pooled over all clinicians. With two
     raters the result is identical to the original two-rater rule.
@@ -169,6 +170,8 @@ def agreement(judge: Dict[str, int], rater_a: Dict[str, int], rater_b: Dict[str,
     raters = {"A": rater_a, "B": rater_b}
     if rater_c is not None:
         raters["C"] = rater_c
+    if rater_d is not None:
+        raters["D"] = rater_d
     if any(set(r) != set(judge) for r in raters.values()):
         raise ValueError("judge and rater sheets cover different items")
     ids = sorted(judge)
@@ -265,7 +268,8 @@ def _score(args: argparse.Namespace) -> None:
     with open(args.dir / "light" / "key_light_private.csv", newline="") as f:
         judge = {r["item_id"]: int(r["judge_score"]) for r in csv.DictReader(f)}
     rater_c = read_workbook(args.rater_c) if args.rater_c else None
-    res = agreement(judge, read_workbook(args.rater_a), read_workbook(args.rater_b), rater_c)
+    rater_d = read_workbook(args.rater_d) if args.rater_d else None
+    res = agreement(judge, read_workbook(args.rater_a), read_workbook(args.rater_b), rater_c, rater_d)
     args.out.write_text(json.dumps(res, indent=2))
     logger.info(f"wrote {args.out}; validated_for_direction={res['validated_for_direction']}")
 
@@ -280,6 +284,7 @@ def main(argv: Optional[List[str]] = None) -> None:
     s.add_argument("--rater-a", type=Path, required=True)
     s.add_argument("--rater-b", type=Path, required=True)
     s.add_argument("--rater-c", type=Path, default=None, help="optional third clinician")
+    s.add_argument("--rater-d", type=Path, default=None, help="optional fourth clinician")
     s.add_argument("--out", type=Path, required=True)
     a = sub.add_parser("add-sheet")
     a.add_argument("--dir", type=Path, required=True)
