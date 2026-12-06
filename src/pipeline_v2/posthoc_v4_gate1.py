@@ -1,4 +1,4 @@
-"""Post hoc Gate 1 and outcome analyses after the simulated review (plan/posthoc-v4-tierA.md, P5-P7).
+"""Post hoc Gate 1 and outcome analyses (plan/posthoc-v4-tierA.md, P5-P7).
 
 P5: source of the ventilation Gate 1 signal (feature-family ablation, capacity control, strata).
 P6: ventilation model A performance and calibration.
